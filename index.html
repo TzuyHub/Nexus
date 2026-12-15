@@ -1,145 +1,186 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0d14">
-<title>NEXUS AI — Local Intelligence</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e15">
+<title>NEXUS AI — Local Chat</title>
 <style>
-:root{--bg:#090c12;--side:#0e131c;--panel:#121925;--panel2:#182231;--line:#263244;--txt:#edf2fa;--muted:#8d9bb0;--violet:#9584ff;--cyan:#59d9d0;--green:#79dba4;--amber:#f1c477;--red:#ff7f91}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
-.app{height:100dvh;display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
-header{grid-column:1/3;display:flex;align-items:center;gap:13px;padding:0 18px;border-bottom:1px solid var(--line);background:#0c1119;z-index:2}
-.logo{font-weight:900;letter-spacing:.13em;font-size:15px}.logo em{font-style:normal;color:var(--violet)}.brandtag{border:1px solid #3c3864;background:#211e38;color:#c9c1ff;border-radius:20px;padding:3px 8px;font-size:10px}
-.headright{margin-left:auto;display:flex;gap:8px;align-items:center}.state{font-size:11px;color:var(--amber);white-space:nowrap}
-aside{background:var(--side);border-right:1px solid var(--line);padding:13px 11px;display:flex;flex-direction:column;gap:9px;min-height:0}
-.btn{border:1px solid var(--line);background:var(--panel2);padding:8px 11px;border-radius:8px;font-size:12px}.btn:hover{border-color:#7065c4}.btn.primary{background:var(--violet);border-color:var(--violet);color:white;font-weight:700}
-.new{width:100%;padding:10px;border:1px solid #554b9d;background:#29234a;border-radius:9px;color:#e6e1ff;font-weight:700;text-align:left}
-.label{font-size:10px;color:#7f8da2;letter-spacing:.14em;font-weight:850;margin:10px 6px 2px}
-.nav{padding:8px 9px;border-radius:7px;color:#b4c0d1;font-size:12px;cursor:pointer}.nav:hover,.nav.active{background:#202a3a;color:white}
-select,input{background:#141d2a;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px;font-size:12px;min-width:0}
-.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:11px 5px 3px;color:#78879d;font-size:10px}
+:root{--bg:#0b0e15;--side:#101620;--panel:#151e2b;--panel2:#1b2635;--line:#2a3749;--txt:#edf2fa;--muted:#91a0b4;--violet:#9787ff;--cyan:#61d9d0;--green:#82dda9;--amber:#f2c477;--red:#ff8395}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}
+.app{height:100dvh;display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr)}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 17px;background:#0e131c;border-bottom:1px solid var(--line);z-index:2}
+.logo{font-weight:950;letter-spacing:.12em}.logo b{color:var(--violet)}.tag{font-size:10px;border:1px solid #484071;color:#cfc8ff;background:#211e36;border-radius:20px;padding:3px 8px}
+.topstatus{margin-left:auto;color:var(--amber);font-size:11px;white-space:nowrap}.topstatus.ready{color:var(--green)}
+aside{min-height:0;background:var(--side);border-right:1px solid var(--line);padding:12px 11px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.new{width:100%;text-align:left;padding:10px;border-radius:9px;border:1px solid #514894;background:#262044;color:#eeeaff;font-weight:750}
+.label{font-size:10px;color:#7f8da2;letter-spacing:.14em;font-weight:850;margin:10px 5px 2px}
+.nav{padding:8px 9px;border-radius:7px;color:#b7c3d4;font-size:12px;cursor:pointer}.nav:hover,.nav.active{background:#222e3f;color:white}
+select,input{min-width:0;background:#151f2d;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:11px}.btn:hover{border-color:#8273e2}.btn.primary{background:var(--violet);border-color:var(--violet);color:white;font-weight:750}
+.small{font-size:10px;color:#8291a6}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:11px 4px 3px;color:#78879c;font-size:10px}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.toolbar{height:51px;display:flex;align-items:center;gap:8px;padding:0 17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}
+.toolbar{min-height:49px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:6px 15px;color:var(--muted);font-size:11px;flex-wrap:wrap}
 .toolbar select{max-width:230px}.grow{flex:1}
-.chat{flex:1;overflow:auto;scroll-behavior:smooth;padding:30px 22px 20px}
+.chat{flex:1;min-height:0;overflow:auto;padding:27px 20px 18px;scroll-behavior:smooth}
 .inner{max-width:900px;margin:0 auto}
-.welcome{text-align:center;margin:7vh auto 32px;max-width:690px}.orb{width:54px;height:54px;border-radius:18px;margin:0 auto 17px;display:grid;place-items:center;background:linear-gradient(140deg,#a99aff,#52d5cc);color:#10131c;font-size:27px;font-weight:950;box-shadow:0 8px 45px #7768db33}
-h1{font-size:32px;letter-spacing:-.05em;margin:0 0 7px}.welcome p{color:var(--muted);margin:0 auto 23px;max-width:580px}
-.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left}.suggest{border:1px solid var(--line);background:#111925;border-radius:11px;padding:12px;color:#cbd5e4;font-size:12px}.suggest b{display:block;color:#f0f3fa;margin-bottom:3px}.suggest:hover{border-color:#7164ca}
-.message{display:flex;gap:12px;margin:23px 0;align-items:flex-start}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;background:#29264a;color:#d4ceff;font-weight:850;font-size:11px}.message.user .avatar{background:#1e4547;color:#8ce7dc}.msgbody{min-width:0;flex:1}.who{font-size:10px;color:#8997aa;margin-bottom:5px}.content{font-size:13px;line-height:1.72;overflow-wrap:anywhere}.content p{margin:6px 0 11px}.content ul,.content ol{padding-left:22px}.content pre{position:relative;background:#080c12;border:1px solid #2b3748;border-radius:10px;padding:14px;overflow:auto;color:#d9e5f5;font:12px/1.65 ui-monospace,Consolas,monospace;white-space:pre}.content code:not(pre code){background:#222c3a;color:#c7baff;padding:2px 5px;border-radius:4px;font:12px ui-monospace,monospace}.copy{float:right;background:#263245;border:1px solid #3a4960;border-radius:6px;padding:3px 7px;font-size:10px}
-.typing{color:var(--cyan);font-size:12px;padding:8px 0}
-.composeArea{padding:10px 20px 15px;background:linear-gradient(transparent,var(--bg) 12%)}
-.composer{max-width:900px;margin:auto;border:1px solid #344155;background:#121a26;border-radius:15px;padding:11px;box-shadow:0 10px 45px #0005}.composer:focus-within{border-color:#7669d1}
-textarea{width:100%;min-height:68px;max-height:190px;resize:vertical;background:transparent;border:0;outline:0;color:var(--txt);padding:4px;font:13px/1.6 inherit}
-.composerfoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.composerfoot .grow{flex:1}.send{background:var(--violet);border:0;color:white;border-radius:8px;padding:8px 16px;font-weight:750}
-.small{font-size:10px;color:#7f8da1}.footnote{text-align:center;color:#647287;font-size:10px;margin-top:7px}
-.panel{display:none;position:absolute;right:20px;top:58px;width:min(420px,calc(100vw - 30px));max-height:70vh;overflow:auto;background:#111a27;border:1px solid #344257;border-radius:13px;padding:14px;z-index:5;box-shadow:0 20px 70px #0009}.panel.show{display:block}.panel h3{margin:0 0 9px;font-size:14px}.panel p{font-size:11px;color:var(--muted)}.searchlinks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.searchlinks a{color:#d7d1ff;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:11px}.searchlinks a:hover{border-color:var(--violet)}
-.progress{height:5px;background:#252e3d;border-radius:5px;overflow:hidden;margin-top:8px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}
-@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:54px minmax(0,1fr)}header{grid-column:1;padding:0 12px}.app aside{display:none}.brandtag{display:none}.state{display:none}.toolbar{height:auto;min-height:48px;padding:7px 10px;flex-wrap:wrap}.toolbar select{max-width:46vw}.chat{padding:20px 13px}.composeArea{padding:7px 9px 11px}.welcome{margin-top:5vh}h1{font-size:27px}.suggestions{grid-template-columns:1fr}.headright .hideMobile{display:none}}
+.welcome{text-align:center;max-width:700px;margin:6vh auto 30px}.orb{width:52px;height:52px;border-radius:17px;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(135deg,#b3a6ff,#58d7ce);color:#111622;font-size:26px;font-weight:950;box-shadow:0 9px 42px #8170ff33}
+h1{font-size:30px;letter-spacing:-.045em;margin:0 0 7px}.welcome p{color:var(--muted);max-width:570px;margin:0 auto 23px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left}
+.suggest{border:1px solid var(--line);background:#131b27;border-radius:11px;padding:12px;color:#cbd5e2;font-size:12px;text-align:left}.suggest b{display:block;color:#f4f6fb;margin-bottom:3px}.suggest:hover{border-color:#786bd2}
+.message{display:flex;gap:11px;margin:22px 0;align-items:flex-start}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;background:#2a254a;color:#d9d2ff;font-size:11px;font-weight:900}.message.user .avatar{background:#1d4548;color:#8ce7da}
+.msgbody{flex:1;min-width:0}.who{font-size:10px;color:#91a0b4;margin-bottom:5px}.content{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.content p{margin:6px 0 11px}.content h1,.content h2,.content h3{font-size:17px;letter-spacing:-.01em;margin:17px 0 7px}.content ul,.content ol{padding-left:22px}.content code:not(pre code){background:#252f3e;color:#d3caff;border-radius:4px;padding:2px 5px;font:12px ui-monospace,Consolas,monospace}.content pre{position:relative;background:#080c12;border:1px solid #2b3748;border-radius:10px;padding:14px;overflow:auto;color:#d9e5f5;font:12px/1.65 ui-monospace,Consolas,monospace;white-space:pre}.copy{float:right;background:#283448;border:1px solid #3c4c62;border-radius:6px;padding:3px 7px;font-size:10px}
+.typing{color:var(--cyan);font-size:12px;padding:7px 0}
+.composerArea{padding:9px 19px 14px;background:linear-gradient(transparent,var(--bg) 12%)}
+.composer{max-width:900px;margin:auto;border:1px solid #37465c;border-radius:15px;background:#141d2a;padding:11px;box-shadow:0 10px 45px #0005}.composer:focus-within{border-color:#8173df}
+textarea{display:block;width:100%;min-height:68px;max-height:180px;resize:vertical;padding:4px;background:transparent;border:0;outline:0;color:var(--txt);font:13px/1.6 system-ui,sans-serif}
+.composefoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.send{border:0;border-radius:8px;background:var(--violet);color:white;font-weight:800;padding:8px 16px}.footnote{text-align:center;color:#68768a;font-size:10px;margin-top:7px}
+.panel{display:none;position:fixed;right:18px;top:64px;z-index:6;width:min(460px,calc(100vw - 24px));max-height:75vh;overflow:auto;background:#141e2b;border:1px solid #3a4960;border-radius:13px;padding:14px;box-shadow:0 20px 70px #000b}.panel.show{display:block}.panel h3{font-size:14px;margin:0 0 8px}.panel p{font-size:11px;color:var(--muted)}.searchResult{padding:10px 0;border-top:1px solid var(--line)}.searchResult a{font-size:12px;color:#cfc7ff;text-decoration:none}.searchResult small{display:block;color:#8e9db1;margin-top:3px}.searchResult p{margin:4px 0}
+.progress{height:5px;background:#283447;border-radius:5px;overflow:hidden;margin-top:7px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:53px minmax(0,1fr)}header{grid-column:1;padding:0 12px}.app aside{display:none}.tag{display:none}.topstatus{display:none}.toolbar{padding:7px 9px}.toolbar select{max-width:43vw}.chat{padding:18px 12px}.composerArea{padding:7px 9px 11px}.welcome{margin-top:4vh}h1{font-size:25px}.cards{grid-template-columns:1fr}.toolbar .hideMobile{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">NEXUS <em>AI</em></div><span class="brandtag">LOCAL INTELLIGENCE</span><span class="state" id="topState">● Chưa tải model</span><div class="headright"><button class="btn hideMobile" id="searchToggle">⌕ Research</button><button class="btn hideMobile" id="export">Xuất chat</button><button class="btn" id="newChat">＋ Chat mới</button></div></header>
+<header><div class="logo">NEXUS <b>AI</b></div><span class="tag">LOCAL MODEL · NO API KEY</span><span class="topstatus" id="topStatus">● Model chưa tải</span><button class="btn" id="newChat">＋ Chat mới</button></header>
 <aside>
 <button class="new" id="newChatSide">＋ Cuộc trò chuyện mới</button>
-<div class="label">WORKSPACES</div>
-<div class="nav active" data-mode="general">✦ General Intelligence</div>
-<div class="nav" data-mode="coding">⌘ Coding & Engineering</div>
-<div class="nav" data-mode="roblox">▣ Roblox / Luau Specialist</div>
-<div class="nav" data-mode="reason">◈ Deep Reasoning</div>
-<div class="nav" data-mode="research">⌕ Research & Fact-check</div>
-<div class="nav" data-mode="debug">⌁ Debug & Security Review</div>
-<div class="label">LOCAL MODEL</div>
-<select id="model" style="width:100%"><option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 0.5B (nhẹ)</option></select>
-<button class="btn" id="loadModel" style="width:100%">↓ Tải / khởi động model</button>
-<div class="small" id="modelStatus">Cần WebGPU và tải model lần đầu.</div><div class="progress"><i id="bar"></i></div>
-<div class="label">HISTORY</div><div id="history" style="overflow:auto;color:#91a0b5;font-size:11px">Lịch sử lưu trên thiết bị</div>
-<div class="sidefoot">NEXUS AI · Hybrid browser build<br>Chat và suy luận chạy cục bộ sau khi tải model.<br>Không gửi prompt lên máy chủ AI.</div>
+<div class="label">CHẾ ĐỘ</div>
+<div class="nav active" data-mode="general">✦ Trợ lý tổng quát</div>
+<div class="nav" data-mode="coding">⌘ Lập trình & kỹ thuật</div>
+<div class="nav" data-mode="roblox">▣ Roblox / Luau</div>
+<div class="nav" data-mode="reason">◈ Suy luận chuyên sâu</div>
+<div class="nav" data-mode="research">⌕ Nghiên cứu & kiểm chứng</div>
+<div class="nav" data-mode="debug">⌁ Debug & bảo mật</div>
+<div class="label">MÔ HÌNH CHẠY TRÊN THIẾT BỊ</div>
+<select id="model" style="width:100%">
+<option value="Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC">Mobile · Qwen Coder 0.5B (~945 MB)</option>
+<option value="Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC">Balanced · Qwen Coder 1.5B (~1.6 GB)</option>
+<option value="Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC">PC · Qwen Coder 3B (~2.5 GB)</option>
+<option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">General · Qwen 3B (~2.5 GB)</option>
+<option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">General · Qwen 1.5B (~1.6 GB)</option>
+<option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">General · Qwen 0.5B (~945 MB)</option>
+</select>
+<button class="btn primary" id="loadModel" style="width:100%">↓ Tải / khởi động model</button>
+<div class="small" id="modelStatus">Chưa có model hoạt động. Trình duyệt cần WebGPU.</div><div class="progress"><i id="bar"></i></div>
+<div class="label">LIVE RESEARCH WORKER (TÙY CHỌN)</div>
+<input id="workerUrl" placeholder="https://your-worker.workers.dev" style="width:100%">
+<button class="btn" id="saveWorker" style="width:100%">Lưu địa chỉ Worker</button>
+<div class="small">Không có Worker: chỉ mở tìm kiếm nền tảng. Có Worker: chatbot lấy được snippets từ web.</div>
+<div class="label">HỘI THOẠI</div><div id="history" class="small">Lịch sử cục bộ</div>
+<div class="sidefoot">Chat sinh câu trả lời bằng model local, không dùng API AI.<br>Model tải một lần và được cache nếu trình duyệt cho phép.</div>
 </aside>
 <main>
-<div class="toolbar"><span>MODE</span><select id="modeSelect"><option value="general">General</option><option value="coding">Coding</option><option value="roblox">Roblox / Luau</option><option value="reason">Deep Reasoning</option><option value="research">Research</option><option value="debug">Debug</option></select><span>MODEL</span><span id="modelName" style="color:#d6d0ff">Qwen 2.5 · 0.5B</span><span class="grow"></span><button class="btn" id="researchBtn">⌕ Tìm web</button></div>
+<div class="toolbar"><span>MODE</span><select id="modeSelect"><option value="general">General</option><option value="coding">Coding</option><option value="roblox">Roblox / Luau</option><option value="reason">Deep Think</option><option value="research">Research</option><option value="debug">Debug</option></select><span>·</span><span id="modelLabel">Qwen Coder 0.5B</span><span class="grow"></span><button class="btn hideMobile" id="searchButton">⌕ Tìm kiếm web</button><button class="btn hideMobile" id="exportButton">Xuất chat</button></div>
 <div class="chat" id="chat"><div class="inner">
-<div class="welcome" id="welcome"><div class="orb">N</div><h1>Think deeper. Build further.</h1><p>NEXUS kết hợp mô hình mã nguồn mở chạy trên thiết bị với quy trình nghiên cứu, lập trình, phản biện và kiểm tra nhiều bước.</p>
-<div class="suggestions">
-<button class="suggest" data-prompt="Thiết kế kiến trúc một website full-stack quy mô lớn, có phân quyền, bảo mật, database và khả năng mở rộng."><b>⌘ Thiết kế hệ thống</b>Phân tích yêu cầu và kiến trúc phần mềm.</button>
-<button class="suggest" data-prompt="Tôi đang làm Roblox Studio. Hãy giúp thiết kế hệ thống game bằng Luau, giải thích server/client và bảo mật RemoteEvent."><b>▣ Roblox Engineering</b>Luau, Studio, replication, RemoteEvent.</button>
-<button class="suggest" data-prompt="Hãy phân tích vấn đề sau theo nhiều giả thuyết, tìm nguyên nhân gốc và đưa ra cách kiểm chứng:"><b>◈ Giải quyết vấn đề khó</b>Giả thuyết, lập luận, kiểm chứng.</button>
-<button class="suggest" data-prompt="Tạo kế hoạch nghiên cứu chủ đề này, tìm nguồn gốc, đối chiếu bằng chứng và chỉ ra điểm chưa chắc chắn:"><b>⌕ Nghiên cứu & fact-check</b>Tìm kiếm nguồn và đối chiếu thông tin.</button>
-</div></div><div id="messages"></div></div></div>
-<div class="composeArea"><div class="composer"><textarea id="prompt" placeholder="Nhắn NEXUS... Hỏi, dán code, mô tả lỗi hoặc yêu cầu nghiên cứu."></textarea><div class="composerfoot"><button class="btn" id="attachContext">＋ Thêm ngữ cảnh</button><button class="btn" id="thinkBtn">◈ Deep Think: OFF</button><span class="grow"></span><span class="small" id="ctxState">Model chưa tải</span><button class="send" id="send">Gửi ↑</button></div></div><div class="footnote">Không API key · Model chạy cục bộ · Web search mở công cụ tìm kiếm bên ngoài · Kiểm tra thông tin quan trọng</div></div>
+<div class="welcome" id="welcome"><div class="orb">N</div><h1>Xin chào. Mình là NEXUS.</h1><p>Chatbot AI dùng mô hình mã nguồn mở chạy ngay trong trình duyệt. Hãy tải model trước, sau đó gửi yêu cầu như một cuộc trò chuyện bình thường.</p>
+<div class="cards">
+<button class="suggest" data-prompt="Hãy thiết kế hệ thống Roblox có DataStore, RemoteEvent, phân quyền server và xử lý lỗi. Đưa ra kiến trúc và ví dụ Luau."><b>▣ Roblox Engineering</b>Thiết kế hệ thống Roblox và Luau.</button>
+<button class="suggest" data-prompt="Hãy tạo một website hoàn chỉnh. Phân tích yêu cầu, đề xuất cấu trúc file và viết code từng file."><b>⌘ Build software</b>Xây dựng dự án nhiều file.</button>
+<button class="suggest" data-prompt="Tìm nguyên nhân lỗi trong code này, đề xuất bản sửa và test hồi quy:\n\nDán code tại đây"><b>⌁ Debug code</b>Nguyên nhân gốc và cách sửa.</button>
+<button class="suggest" data-prompt="Phân tích vấn đề sau bằng nhiều giả thuyết, đánh giá ưu nhược điểm và nêu kết luận:\n\n"><b>◈ Deep reasoning</b>Giải quyết bài toán phức tạp.</button>
+</div></div>
+<div id="messages"></div></div></div>
+<div class="composerArea"><div class="composer"><textarea id="prompt" placeholder="Nhắn NEXUS... (Enter để gửi, Shift + Enter xuống dòng)"></textarea><div class="composefoot"><button class="btn" id="contextButton">＋ Thêm ngữ cảnh</button><button class="btn" id="thinkButton">◈ Deep Think: OFF</button><span class="grow"></span><span class="small" id="chatState">Chưa tải model</span><button class="send" id="sendButton">Gửi ↑</button></div></div><div class="footnote">Không API key · Không dùng máy chủ AI · Web search cần Worker tùy chọn · Kết quả phụ thuộc model và thiết bị</div></div>
 </main>
 </div>
-<div class="panel" id="researchPanel"><h3>⌕ NEXUS Live Research</h3><p>Không dùng API: mở tìm kiếm trực tiếp trên các nền tảng. Để AI tổng hợp chính xác, hãy sao chép kết quả hoặc nội dung trang và dán vào chat.</p><input id="query" placeholder="Nhập chủ đề cần tìm..." style="width:100%"><div class="searchlinks" id="searchLinks"></div><p>Không thể tự động đọc mọi trang web từ file HTML thuần do CORS, đăng nhập, chống bot và giới hạn truy cập của từng nền tảng.</p></div>
+<div class="panel" id="searchPanel">
+<h3>⌕ NEXUS Live Research</h3>
+<p>Tìm kiếm không cần API key qua Cloudflare Worker tự triển khai. Nếu chưa cấu hình Worker, các nút dưới sẽ mở trang tìm kiếm trực tiếp.</p>
+<input id="searchQuery" placeholder="Nhập nội dung cần tìm..." style="width:100%">
+<div style="display:flex;gap:7px;margin-top:8px"><button class="btn primary" id="runSearch">Tìm trên web</button><button class="btn" id="closeSearch">Đóng</button></div>
+<div id="searchResults"></div>
+<div id="fallbackLinks" style="display:none"></div>
+</div>
 <script type="module">
 const $=s=>document.querySelector(s);
-let engine=null,loading=false,deep=false,mode='general',context='',messages=[],activeChat=Date.now();
-const sys={
-general:"Bạn là NEXUS, trợ lý tổng quát. Trả lời bằng tiếng Việt rõ ràng. Phân biệt sự thật, giả định và điều chưa biết. Không bịa nguồn.",
-coding:"Bạn là kỹ sư phần mềm cao cấp. Ưu tiên code chạy được, đầy đủ file khi được yêu cầu, giải thích trade-off, xử lý lỗi, edge case, bảo mật, test. Không giả vờ đã chạy code.",
-roblox:"Bạn là chuyên gia Roblox Studio và Luau. Giải thích rõ client/server, replication, RemoteEvents, DataStore, performance và bảo mật. Không giả vờ truy cập game hoặc Roblox Studio.",
-reason:"Bạn là trợ lý giải quyết vấn đề phức tạp. Chia vấn đề thành phần, nêu giả định, xem xét nhiều phương án, kiểm tra mâu thuẫn và đưa kết luận có độ tin cậy.",
-research:"Bạn là trợ lý nghiên cứu. Đánh giá độ tin cậy nguồn, ngày xuất bản, bằng chứng và bất đồng. Không bịa citation. Nếu không có dữ liệu web được dán vào, hãy nói rõ.",
-debug:"Bạn là chuyên gia debugging và review bảo mật. Xác định nguyên nhân có khả năng nhất, mức độ ảnh hưởng, cách tái hiện, bản sửa và test hồi quy."
+const MODES={
+ general:"Bạn là NEXUS, trợ lý AI hữu ích. Trả lời bằng tiếng Việt tự nhiên. Ưu tiên chính xác, thực tế, nêu rõ điều chưa chắc chắn.",
+ coding:"Bạn là kỹ sư phần mềm giàu kinh nghiệm. Khi viết code, đưa code đầy đủ, đường dẫn file, cách chạy, xử lý lỗi, edge cases, bảo mật và test. Không nói đã chạy thử nếu chưa chạy.",
+ roblox:"Bạn là chuyên gia Roblox Studio và Luau. Giải thích server/client, replication, RemoteEvent, RemoteFunction, DataStore, hiệu năng và bảo mật. Chỉ đưa giải pháp hợp lệ cho game do người dùng sở hữu hoặc được phép kiểm thử.",
+ reason:"Bạn là chuyên gia giải quyết vấn đề. Chia nhỏ bài toán, nêu giả định, so sánh phương án, tự kiểm tra mâu thuẫn và đưa kết luận có căn cứ. Không trình bày độc thoại nội tâm riêng tư; hãy trình bày tóm tắt lập luận có thể kiểm chứng.",
+ research:"Bạn là trợ lý nghiên cứu. Phân biệt dữ kiện và suy luận, kiểm tra ngày tháng, đánh giá nguồn và độ tin cậy. Không bịa nguồn hay nói đã truy cập web khi chưa có dữ liệu web.",
+ debug:"Bạn là chuyên gia debug và review bảo mật. Tìm nguyên nhân gốc, chỉ rõ tác động, cách tái hiện, bản vá tối thiểu và test hồi quy."
 };
-function setStatus(s){$('#modelStatus').textContent=s;$('#ctxState').textContent=engine?'Model sẵn sàng':'Model chưa tải';$('#topState').textContent=engine?'● AI local sẵn sàng':'● Chưa tải model'}
-function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-function format(s){let x=esc(s);x=x.replace(/```([\w+-]*)\n?([\s\S]*?)```/g,(_,l,c)=>`<pre><button class="copy" onclick="copyBlock(this)">Copy</button><code>${c.trimEnd()}</code></pre>`);x=x.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');return x}
-window.copyBlock=b=>navigator.clipboard?.writeText(b.parentElement.querySelector('code').innerText).then(()=>b.textContent='Copied');
-function add(role,text){$('#welcome').style.display='none';let d=document.createElement('div');d.className='message '+(role==='user'?'user':'');d.innerHTML=`<div class="avatar">${role==='user'?'YOU':'N'}</div><div class="msgbody"><div class="who">${role==='user'?'Bạn':'NEXUS · '+$('#model').selectedOptions[0].text}</div><div class="content">${format(text)}</div></div>`;$('#messages').append(d);$('#chat').scrollTop=$('#chat').scrollHeight}
+let engine=null, webllm=null, busy=false, mode='general', deep=false, extraContext='', searchContext='', history=[], currentId=Date.now();
+const conversation=[];
+function status(text,kind=''){ $('#modelStatus').textContent=text; $('#chatState').textContent=engine?'Model sẵn sàng':'Chưa tải model'; $('#topStatus').textContent=engine?'● Model sẵn sàng':'● Model chưa tải'; $('#topStatus').className='topstatus '+(engine?'ready':''); }
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function md(s){
+ const blocks=[]; let x=String(s).replace(/\r/g,'').replace(/```([\w.+-]*)\n?([\s\S]*?)```/g,(_,lang,code)=>{blocks.push(`<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>${esc(code.replace(/\n$/,''))}</code></pre>`);return `@@CODE${blocks.length-1}@@`;});
+ x=esc(x);
+ x=x.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>');
+ x=x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ x=x.replace(/^\s*[-*] (.*)$/gm,'<li>$1</li>').replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
+ x=x.split(/\n{2,}/).map(p=>/^<(h[1-3]|ul|pre)/.test(p)?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+ x=x.replace(/@@CODE(\d+)@@/g,(_,i)=>blocks[Number(i)]);return x;
+}
+window.copyCode=b=>navigator.clipboard?.writeText(b.parentElement.querySelector('code').innerText).then(()=>b.textContent='Đã copy');
+function addMessage(role,text,save=true){
+ $('#welcome').style.display='none';const el=document.createElement('div');el.className='message '+(role==='user'?'user':'');
+ el.innerHTML=`<div class="avatar">${role==='user'?'YOU':'N'}</div><div class="msgbody"><div class="who">${role==='user'?'Bạn':'NEXUS · '+$('#model').selectedOptions[0].text}</div><div class="content">${md(text)}</div></div>`;
+ $('#messages').append(el);$('#chat').scrollTop=$('#chat').scrollHeight;
+ if(save){conversation.push({role:role==='user'?'user':'assistant',content:text});persist();}
+ return el;
+}
+function persist(){try{const all=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]');const record={id:currentId,title:conversation.find(x=>x.role==='user')?.content.slice(0,55)||'Cuộc trò chuyện',messages:conversation};const filtered=all.filter(x=>x.id!==currentId);filtered.unshift(record);localStorage.setItem('nexus_fixed_chats',JSON.stringify(filtered.slice(0,15)));renderHistory();}catch(e){status('Không lưu được lịch sử: '+e.message);}}
+function renderHistory(){try{const a=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]');$('#history').innerHTML=a.map(x=>`<div class="nav" data-chat="${x.id}">◷ ${esc(x.title)}</div>`).join('')||'Chưa có hội thoại';$('#history').querySelectorAll('[data-chat]').forEach(n=>n.onclick=()=>loadHistory(Number(n.dataset.chat)));}catch{}}
+function loadHistory(id){const a=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]'),item=a.find(x=>x.id===id);if(!item)return;currentId=id;conversation.splice(0,conversation.length,...item.messages);$('#messages').innerHTML='';$('#welcome').style.display='none';for(const m of item.messages){const el=document.createElement('div');el.className='message '+(m.role==='user'?'user':'');el.innerHTML=`<div class="avatar">${m.role==='user'?'YOU':'N'}</div><div class="msgbody"><div class="who">${m.role==='user'?'Bạn':'NEXUS'}</div><div class="content">${md(m.content)}</div></div>`;$('#messages').append(el);}$('#chat').scrollTop=$('#chat').scrollHeight;}
 async function loadModel(){
- if(loading)return;loading=true;$('#loadModel').disabled=true;setStatus('Đang kiểm tra WebGPU...');
+ if(busy)return;busy=true;$('#loadModel').disabled=true;$('#bar').style.width='3%';status('Đang kiểm tra WebGPU...');
  try{
-  if(!navigator.gpu)throw new Error('Trình duyệt không có WebGPU. Hãy thử Chrome/Edge mới trên PC hoặc trình duyệt Android có hỗ trợ WebGPU.');
-  setStatus('Đang tải engine WebLLM...');
-  const {CreateMLCEngine}=await import('https://esm.run/@mlc-ai/web-llm');
-  const id=$('#model').value;
-  engine=await CreateMLCEngine(id,{initProgressCallback:p=>{let v=Math.round((p.progress||0)*100);$('#bar').style.width=v+'%';setStatus(p.text||('Đang tải model '+v+'%'));}});
-  $('#bar').style.width='100%';setStatus('Model đã sẵn sàng trên thiết bị.');$('#loadModel').textContent='✓ Model đã tải';$('#modelName').textContent=$('#model').selectedOptions[0].text;
- }catch(e){setStatus('Không tải được: '+e.message);add('assistant','Không thể khởi động model: '+e.message+'\n\nKiểm tra WebGPU, bộ nhớ trống và kết nối mạng. Model phải được tải lần đầu từ CDN/model hosting.');}
- finally{loading=false;$('#loadModel').disabled=false}
+  if(!navigator.gpu)throw new Error('Trình duyệt này không cung cấp WebGPU. Hãy thử Chrome/Edge mới trên thiết bị tương thích. Nếu Android không có WebGPU, model local trong trình duyệt sẽ không chạy được.');
+  if(!webllm){status('Đang tải WebLLM runtime...');webllm=await import('https://esm.run/@mlc-ai/web-llm');}
+  if(engine){try{await engine.unload();}catch{}engine=null;}
+  const modelId=$('#model').value;const worker=new Worker(new URL('./nexus-llm-worker.js',location.href),{type:'module'});
+  status('Đang tải model xuống thiết bị. Lần đầu có thể lâu...');
+  engine=await webllm.CreateWebWorkerMLCEngine(worker,modelId,{initProgressCallback:p=>{const n=Math.round((p.progress||0)*100);$('#bar').style.width=n+'%';status(p.text||('Đang tải model '+n+'%'));}});
+  $('#bar').style.width='100%';$('#modelLabel').textContent=$('#model').selectedOptions[0].text;status('Model đã tải và sẵn sàng.');
+ }catch(e){engine=null;$('#bar').style.width='0%';status('Không tải được model: '+e.message);addMessage('assistant','**Không khởi động được AI local.**\n\n'+e.message+'\n\nKiểm tra WebGPU, dung lượng bộ nhớ, kết nối tải model và thử model nhỏ hơn. Không có model hoạt động thì chat sẽ không giả vờ trả lời.');}
+ finally{busy=false;$('#loadModel').disabled=false;}
 }
 async function send(){
- const q=$('#prompt').value.trim();if(!q)return;
- if(!engine){add('user',q);add('assistant','Bạn cần tải model trước bằng nút “Tải / khởi động model”. Đây là AI chạy cục bộ, không có model thì không thể tự suy luận.');return}
- $('#prompt').value='';add('user',q);messages.push({role:'user',content:(context?'TÀI LIỆU/NGỮ CẢNH NGƯỜI DÙNG CUNG CẤP:\n'+context+'\n\n':'')+q});
- const wait=document.createElement('div');wait.className='typing';wait.textContent=deep?'◈ Deep Think đang xử lý nhiều lượt...':'NEXUS đang suy nghĩ...';$('#messages').append(wait);
+ const box=$('#prompt'),q=box.value.trim();if(!q||busy)return;
+ if(!engine){addMessage('user',q);addMessage('assistant','Mình chưa thể trả lời vì model AI chưa được khởi động. Hãy nhấn **Tải / khởi động model** và đợi đến khi trạng thái báo sẵn sàng.');box.value='';return;}
+ box.value='';addMessage('user',q,false);conversation.push({role:'user',content:(searchContext?'KẾT QUẢ TÌM KIẾM WEB (cần kiểm tra nguồn và ngày):\n'+searchContext+'\n\n':'')+(extraContext?'NGỮ CẢNH NGƯỜI DÙNG ĐƯA:\n'+extraContext+'\n\n':'')+q});searchContext='';
+ busy=true;$('#sendButton').disabled=true;const wait=document.createElement('div');wait.className='typing';wait.textContent='NEXUS đang tạo câu trả lời từ model local...';$('#messages').append(wait);
  try{
-  const base=[{role:'system',content:sys[mode]+' Trả lời tiếng Việt trừ khi người dùng yêu cầu khác. Nêu rõ giới hạn. Không khẳng định đã tìm web nếu chưa có kết quả web.'},...messages.slice(-16)];
-  let answer='';
-  if(deep){
-   const plan=await engine.chat.completions.create({messages:[...base,{role:'user',content:'Trước tiên lập kế hoạch giải quyết ngắn gọn và liệt kê các rủi ro/điểm cần kiểm chứng. Chưa đưa câu trả lời cuối.'}],temperature:.3,max_tokens:700});
-   const critique=plan.choices[0].message.content||'';
-   const final=await engine.chat.completions.create({messages:[...base,{role:'assistant',content:'Kế hoạch phân tích sơ bộ:\n'+critique},{role:'user',content:'Hãy thực hiện kế hoạch, tự rà soát tính đúng đắn, bổ sung edge cases và đưa câu trả lời hoàn chỉnh. Không bịa kiểm chứng.'}],temperature:.45,max_tokens:1800});
-   answer=final.choices[0].message.content||'Không có nội dung trả lời.';
-  }else{
-   const stream=await engine.chat.completions.create({messages:base,temperature:.55,max_tokens:1600,stream:true});
-   for await(const chunk of stream){answer+=chunk.choices?.[0]?.delta?.content||'';wait.textContent='NEXUS đang viết... '+answer.length+' ký tự';}
-  }
-  wait.remove();add('assistant',answer);messages.push({role:'assistant',content:answer});saveHistory();
- }catch(e){wait.remove();add('assistant','Lỗi suy luận cục bộ: '+e.message)}
+  const sys=MODES[mode]+(deep?'\nHãy xử lý kỹ: xác định mục tiêu, giả định, các trường hợp biên, phương án thay thế và tự rà soát câu trả lời trước khi kết luận. Nêu tóm tắt các bước kiểm chứng, không bịa việc đã thực thi.':'');
+  const msgs=[{role:'system',content:sys},...conversation.slice(-18)];
+  const stream=await engine.chat.completions.create({messages:msgs,temperature:deep?0.35:0.65,max_tokens:deep?1800:1300,stream:true});
+  let answer='';const content=document.createElement('div');content.className='content';wait.textContent='NEXUS đang viết...';
+  for await(const chunk of stream){answer+=chunk.choices?.[0]?.delta?.content||'';content.innerHTML=md(answer);$('#chat').scrollTop=$('#chat').scrollHeight;}
+  wait.remove();const wrap=document.createElement('div');wrap.className='message';wrap.innerHTML=`<div class="avatar">N</div><div class="msgbody"><div class="who">NEXUS · ${esc($('#model').selectedOptions[0].text)}</div></div>`;wrap.querySelector('.msgbody').append(content);$('#messages').append(wrap);conversation.push({role:'assistant',content:answer||'Model không trả về nội dung.'});persist();
+ }catch(e){wait.remove();addMessage('assistant','**Lỗi khi model tạo câu trả lời:** '+e.message+'\n\nBạn có thể thử tải lại model nhỏ hơn hoặc tải lại trang.');}
+ finally{busy=false;$('#sendButton').disabled=false;$('#chat').scrollTop=$('#chat').scrollHeight;}
 }
-function saveHistory(){try{let all=JSON.parse(localStorage.getItem('nexus_chats')||'[]');all.unshift({id:activeChat,title:messages.find(m=>m.role==='user')?.content.slice(0,50)||'Cuộc trò chuyện',messages});localStorage.setItem('nexus_chats',JSON.stringify(all.slice(0,20)));renderHistory()}catch(e){}}
-function renderHistory(){try{let all=JSON.parse(localStorage.getItem('nexus_chats')||'[]');$('#history').innerHTML=all.map(x=>`<div class="nav" data-id="${x.id}">◷ ${esc(x.title)}</div>`).join('')||'Chưa có chat';}catch(e){}}
-function newChat(){messages=[];activeChat=Date.now();$('#messages').innerHTML='';$('#welcome').style.display='block';}
-$('#loadModel').onclick=loadModel;$('#send').onclick=send;$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-$('#thinkBtn').onclick=()=>{deep=!deep;$('#thinkBtn').textContent='◈ Deep Think: '+(deep?'ON':'OFF');$('#thinkBtn').style.borderColor=deep?'#8d7cff':''};
+function newChat(){conversation.length=0;currentId=Date.now();$('#messages').innerHTML='';$('#welcome').style.display='block';$('#prompt').value='';searchContext='';extraContext='';}
+function setMode(m){mode=m;$('#modeSelect').value=m;document.querySelectorAll('[data-mode]').forEach(n=>n.classList.toggle('active',n.dataset.mode===m));}
+document.querySelectorAll('[data-mode]').forEach(n=>n.onclick=()=>setMode(n.dataset.mode));
+$('#modeSelect').onchange=e=>setMode(e.target.value);
+document.querySelectorAll('.suggest').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;$('#prompt').focus();});
+$('#loadModel').onclick=loadModel;$('#sendButton').onclick=send;$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('#thinkButton').onclick=()=>{deep=!deep;$('#thinkButton').textContent='◈ Deep Think: '+(deep?'ON':'OFF');$('#thinkButton').style.borderColor=deep?'#8f80ff':'';};
 $('#newChat').onclick=$('#newChatSide').onclick=newChat;
-$('#modeSelect').onchange=e=>{mode=e.target.value;document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.mode===mode))};
-document.querySelectorAll('[data-mode]').forEach(n=>n.onclick=()=>{$('[data-mode].active')?.classList.remove('active');n.classList.add('active');mode=n.dataset.mode;$('#modeSelect').value=mode});
-document.querySelectorAll('.suggest').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;$('#prompt').focus()});
-$('#attachContext').onclick=()=>{let t=prompt('Dán nội dung web, tài liệu hoặc code làm ngữ cảnh:');if(t)context=(context+'\n\n'+t).slice(-30000);$('#ctxState').textContent=context?'Đã thêm ngữ cảnh':'Chưa thêm ngữ cảnh'};
-function doSearch(){let q=$('#query').value.trim();if(!q)return;let enc=encodeURIComponent(q);let urls=[
-['Google','https://www.google.com/search?q='+enc],['Bing','https://www.bing.com/search?q='+enc],
-['Reddit','https://www.reddit.com/search/?q='+enc],['GitHub','https://github.com/search?q='+enc+'&type=code'],
-['Roblox DevForum','https://devforum.roblox.com/search?q='+enc],['Stack Overflow','https://stackoverflow.com/search?q='+enc],
-['YouTube','https://www.youtube.com/results?search_query='+enc],['Hugging Face','https://huggingface.co/search/full-text?q='+enc]
-];$('#searchLinks').innerHTML=urls.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}
-$('#query').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
-function toggleSearch(){$('#researchPanel').classList.toggle('show');if($('#researchPanel').classList.contains('show'))$('#query').focus()}
-$('#searchToggle').onclick=$('#researchBtn').onclick=toggleSearch;
-$('#export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'NEXUS AI',exported:new Date().toISOString(),messages},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-conversation.json';a.click();URL.revokeObjectURL(a.href)};
-renderHistory();setStatus('Chưa tải model. Chọn model rồi nhấn tải.');
+$('#contextButton').onclick=()=>{const t=prompt('Dán code, log, tài liệu hoặc nội dung web cần làm ngữ cảnh:');if(t){extraContext=(extraContext+'\n\n'+t).slice(-30000);$('#chatState').textContent='Đã thêm ngữ cảnh';}};
+$('#exportButton').onclick=()=>{const blob=new Blob([JSON.stringify({app:'NEXUS AI',exported:new Date().toISOString(),messages:conversation},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-chat.json';a.click();URL.revokeObjectURL(a.href);};
+$('#saveWorker').onclick=()=>{const u=$('#workerUrl').value.trim().replace(/\/+$/,'');try{if(u)new URL(u);localStorage.setItem('nexus_worker_url',u);status(u?'Đã lưu Search Worker.':'Đã xóa Search Worker.');}catch{status('URL Worker không hợp lệ.');}};
+$('#workerUrl').value=localStorage.getItem('nexus_worker_url')||'';
+const panel=$('#searchPanel');function openSearch(){panel.classList.toggle('show');if(panel.classList.contains('show'))$('#searchQuery').focus();}
+$('#searchButton').onclick=openSearch;$('#closeSearch').onclick=()=>panel.classList.remove('show');
+function fallbackSearch(q){const e=encodeURIComponent(q);const sites=[['Google','https://www.google.com/search?q='+e],['Bing','https://www.bing.com/search?q='+e],['Reddit','https://www.reddit.com/search/?q='+e],['GitHub','https://github.com/search?q='+e],['Roblox DevForum','https://devforum.roblox.com/search?q='+e],['Stack Overflow','https://stackoverflow.com/search?q='+e],['YouTube','https://www.youtube.com/results?search_query='+e]];$('#fallbackLinks').style.display='grid';$('#fallbackLinks').style.gridTemplateColumns='1fr 1fr';$('#fallbackLinks').style.gap='7px';$('#fallbackLinks').innerHTML=sites.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" style="padding:8px;border:1px solid var(--line);border-radius:8px;color:#d0c8ff;text-decoration:none;font-size:11px">${n} ↗</a>`).join('');}
+$('#runSearch').onclick=async()=>{
+ const q=$('#searchQuery').value.trim();if(!q)return;const root=$('#workerUrl').value.trim().replace(/\/+$/,'');$('#searchResults').innerHTML='<div class="typing">Đang tìm kiếm...</div>';$('#fallbackLinks').style.display='none';
+ if(!root){$('#searchResults').innerHTML='<p>Chưa cấu hình Worker. Có thể mở tìm kiếm trực tiếp bên dưới; nội dung sẽ không tự đưa vào chat.</p>';fallbackSearch(q);return;}
+ try{
+  const r=await fetch(root+'/search?q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
+  if(!r.ok)throw new Error('Worker trả về HTTP '+r.status);const data=await r.json();if(!data.results?.length)throw new Error(data.error||'Không có kết quả từ công cụ tìm kiếm.');
+  $('#searchResults').innerHTML=data.results.map((x,i)=>`<div class="searchResult"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a><small>${esc(x.domain||'')}</small><p>${esc(x.snippet||'')}</p></div>`).join('');
+  searchContext=data.results.map((x,i)=>`[${i+1}] ${x.title}\nURL: ${x.url}\n${x.snippet||''}`).join('\n\n');
+  const use=document.createElement('button');use.className='btn primary';use.style.marginTop='10px';use.textContent='Đưa kết quả vào ngữ cảnh chat';use.onclick=()=>{panel.classList.remove('show');$('#prompt').value='Hãy tổng hợp, đối chiếu và phân tích các nguồn tìm kiếm vừa lấy. Kiểm tra ngày và độ tin cậy, ghi rõ điều chưa xác minh.';$('#prompt').focus();};$('#searchResults').append(use);
+ }catch(e){$('#searchResults').innerHTML='<p>Không lấy được kết quả tự động: '+esc(e.message)+'. Hãy dùng liên kết tìm kiếm trực tiếp; có thể trang nguồn chặn Worker hoặc giới hạn truy cập.</p>';fallbackSearch(q);}
+};
+renderHistory();status('Model chưa tải. Chọn model rồi nhấn Tải / khởi động model.');
 </script>
 </body></html>
