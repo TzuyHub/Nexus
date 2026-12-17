@@ -1,115 +1,66 @@
+# NEXUS UNIFIED AI
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TzuyHub | Get Key</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: #080b14;
-      color: #f5f7ff;
-      font-family: Arial, sans-serif;
-    }
-    .panel {
-      width: 100%;
-      max-width: 460px;
-      padding: 28px;
-      border: 1px solid #26334d;
-      border-radius: 18px;
-      background: #111827;
-      text-align: center;
-    }
-    h2 { margin: 0 0 10px; }
-    .sub { color: #9ca8bd; font-size: 14px; }
-    #key {
-      width: 100%;
-      margin: 22px 0 14px;
-      padding: 15px 10px;
-      border: 1px solid #34445f;
-      border-radius: 10px;
-      background: #080d18;
-      color: #7df9c2;
-      text-align: center;
-      font-size: 15px;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 10px;
-      background: #19c987;
-      color: #06140e;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    #status { min-height: 20px; margin-top: 14px; font-size: 13px; }
-    .error { color: #ff8585; }
-    .success { color: #7df9c2; }
-  </style>
-</head>
-<body>
-  <main class="panel">
-    <h2>TzuyHub GetKey</h2>
-    <p class="sub">KEY của bạn đã sẵn sàng</p>
+NEXUS is a Vietnamese-first chat interface deployed as a Cloudflare Worker with a Workers AI binding. It does not require a separate AI provider API key. Cloudflare account setup and Workers AI usage limits still apply.
 
-    <div id="key">Đang kiểm tra KEY...</div>
+## What is included
 
-    <button id="copy" disabled>Sao chép KEY</button>
-    <div id="status"></div>
-  </main>
+- `src/worker.js`: Worker API and AI orchestration prompt.
+- `public/`: chat interface.
+- `ethical-core.json`: ethical style and mandatory safety policy.
+- `nexus.config.json`: application settings.
+- `wrangler.jsonc`: Worker, static assets, and Workers AI binding.
 
-  <script>
-    const keyBox = document.getElementById("key");
-    const copyBtn = document.getElementById("copy");
-    const statusBox = document.getElementById("status");
+## Important capability notes
 
-    const key = new URLSearchParams(location.search).get("key");
+This starter uses **one Workers AI model** with different task lenses (coding, reasoning, analysis, research planning). It does not merge proprietary model weights or call ChatGPT, Claude, Gemini, or DeepSeek.
 
-    // Tối thiểu 8 nhóm, mỗi nhóm 4 ký tự.
-    const validKey = /^TZUY(?:-[A-Z0-9]{4}){8,}$/;
+YouTube, X, and live web search are marked unavailable because this no-key build does not include their data connectors. Do not present planned searches as completed searches.
 
-    if (!key || !validKey.test(key)) {
-      keyBox.textContent = "KEY không hợp lệ hoặc bị thiếu.";
-      statusBox.textContent = "Vui lòng kiểm tra lại đường dẫn.";
-      statusBox.className = "error";
-    } else {
-      keyBox.textContent = key;
-      copyBtn.disabled = false;
+The Humanity toggle changes optional response style. Mandatory safety rules stay enabled in both modes.
 
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(key);
-          copyBtn.textContent = "Đã sao chép KEY";
-          statusBox.textContent = "Sao chép thành công!";
-          statusBox.className = "success";
-        } catch {
-          // Dự phòng cho trình duyệt không hỗ trợ Clipboard API.
-          const input = document.createElement("textarea");
-          input.value = key;
-          document.body.appendChild(input);
-          input.select();
+## Deploy
 
-          const copied = document.execCommand("copy");
-          input.remove();
+1. Create a Cloudflare account.
+2. Create a GitHub repository and upload this project.
+3. In Cloudflare Dashboard, open **Workers & Pages** → **Create application** → **Connect to Git**.
+4. Authorize GitHub, select this repository, and deploy.
+5. Keep the root directory as `/`. The repository already includes `wrangler.jsonc`.
+6. Ensure the Workers AI binding named `AI` is enabled. The config declares it as `env.AI`.
+7. Open the generated `https://<worker-name>.<subdomain>.workers.dev` URL.
 
-          statusBox.textContent = copied
-            ? "Sao chép thành công!"
-            : "Không thể tự sao chép. Hãy chọn và sao chép KEY.";
-          statusBox.className = copied ? "success" : "error";
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+For an existing Worker, use **Settings → Builds → Connect** to connect the repository.
+
+## Test
+
+- `GET /api/health`
+- `POST /api/chat` with JSON body:
+
+```json
+{
+  "message": "Xin chào NEXUS",
+  "history": [],
+  "humanity": true
+}
+```
+
+## Free usage
+
+Workers AI has a free daily allocation, not unlimited usage. Cloudflare's current published pricing page lists 10,000 Neurons/day at no charge on the Workers Free plan. Usage beyond free allocation may require upgrading. Model availability and pricing can change; check the current Cloudflare dashboard.
+
+## Local development (optional)
+
+Requires Node.js and Wrangler:
+
+```bash
+npm install --save-dev wrangler
+npx wrangler dev
+```
+
+Workers AI inference runs on Cloudflare's network, even during local development. Authenticate Wrangler when prompted.
+
+## Security
+
+- Do not put secrets in frontend files or GitHub.
+- This starter has no user login; anyone who knows the public Worker URL can send requests.
+- Add authentication and stricter rate limiting before exposing it to a large audience.
+- Browser localStorage history is stored on the user's device only.
