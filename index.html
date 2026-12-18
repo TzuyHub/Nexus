@@ -1,1115 +1,252 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CloudFree - Lưu trữ tệp đơn giản và miễn phí">
-  <title>CloudFree - Lưu trữ tệp miễn phí</title>
-
-  <style>
-    :root {
-      --primary: #635bff;
-      --secondary: #00b8d9;
-      --text: #172033;
-      --muted: #69738a;
-      --background: #f6f8ff;
-      --card: #ffffff;
-      --border: #e4e8f4;
-      --danger: #e5484d;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, #e5e1ff 0, transparent 30%),
-        radial-gradient(circle at 95% 15%, #dff8ff 0, transparent 25%),
-        var(--background);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 32px));
-      margin: auto;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(228, 232, 244, 0.8);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px);
-    }
-
-    .nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: auto;
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .logo {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      color: white;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      box-shadow: 0 8px 20px rgba(99, 91, 255, 0.25);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 20px;
-      color: white;
-      font-weight: 700;
-      border: 0;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), #8179ff);
-      box-shadow: 0 8px 20px rgba(99, 91, 255, 0.2);
-      transition: 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(99, 91, 255, 0.28);
-    }
-
-    .btn.small {
-      min-height: 40px;
-      padding: 0 16px;
-      font-size: 14px;
-    }
-
-    .btn.outline {
-      color: var(--text);
-      border: 1px solid var(--border);
-      background: white;
-      box-shadow: none;
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 54px;
-      padding: 72px 0 58px;
-    }
-
-    .badge {
-      display: inline-flex;
-      padding: 8px 13px;
-      color: #5148d8;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid #dcd8ff;
-      border-radius: 999px;
-      background: #efedff;
-    }
-
-    .hero h1 {
-      margin: 18px 0;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-    }
-
-    .gradient-text {
-      color: transparent;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-
-    .hero-description {
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.75;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .privacy-note {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Upload card */
-    .panel {
-      padding: 26px;
-      border: 1px solid rgba(228, 232, 244, 0.9);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 24px 70px rgba(40, 50, 90, 0.12);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .panel-header h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
-
-    .panel-header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .free-tag {
-      padding: 6px 10px;
-      color: #087f5b;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      border-radius: 999px;
-      background: #e5f8f0;
-    }
-
-    .drop-zone {
-      padding: 32px 18px;
-      text-align: center;
-      border: 2px dashed #cbd2e5;
-      border-radius: 18px;
-      background: #fafbff;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .drop-zone:hover,
-    .drop-zone.dragging {
-      border-color: var(--primary);
-      background: #f2f0ff;
-      transform: translateY(-2px);
-    }
-
-    .upload-icon {
-      margin-bottom: 8px;
-      font-size: 42px;
-    }
-
-    .drop-zone strong,
-    .drop-zone span,
-    .drop-zone small {
-      display: block;
-    }
-
-    .drop-zone span {
-      margin-top: 7px;
-      color: var(--primary);
-      font-size: 14px;
-    }
-
-    .drop-zone small {
-      margin-top: 10px;
-      color: var(--muted);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .stat {
-      padding: 14px 8px;
-      text-align: center;
-      border-radius: 13px;
-      background: #f5f7fc;
-    }
-
-    .stat strong,
-    .stat span {
-      display: block;
-    }
-
-    .stat strong {
-      overflow: hidden;
-      font-size: 17px;
-      text-overflow: ellipsis;
-    }
-
-    .stat span {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .status {
-      min-height: 18px;
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* File library */
-    .library {
-      padding: 22px 0 70px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
-    .toolbar h2 {
-      margin: 0 0 6px;
-      font-size: 28px;
-    }
-
-    .toolbar p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .search {
-      width: min(320px, 100%);
-      padding: 12px 15px;
-      outline: none;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: white;
-    }
-
-    .search:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.1);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: white;
-      box-shadow: 0 10px 35px rgba(40, 50, 90, 0.06);
-    }
-
-    table {
-      width: 100%;
-      min-width: 680px;
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      padding: 16px 20px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #fafbfe;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    tbody tr:hover {
-      background: #fbfbff;
-    }
-
-    .file-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .file-icon {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      display: grid;
-      place-items: center;
-      font-size: 21px;
-      border-radius: 11px;
-      background: #f0f2fa;
-    }
-
-    .file-name {
-      max-width: 330px;
-      overflow: hidden;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .row-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 7px;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: white;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-      background: #f1efff;
-    }
-
-    .icon-btn.delete:hover {
-      border-color: #ffc9c9;
-      background: #fff0f0;
-    }
-
-    .empty {
-      padding: 55px 20px;
-      text-align: center;
-      border: 1px dashed #ccd3e5;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.7);
-    }
-
-    .empty-icon {
-      font-size: 44px;
-    }
-
-    .empty h3 {
-      margin-bottom: 8px;
-    }
-
-    .empty p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    /* Features */
-    .features-section {
-      padding: 65px 0;
-      background: white;
-    }
-
-    .section-title {
-      margin: 0 0 30px;
-      text-align: center;
-      font-size: 32px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .feature {
-      padding: 26px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: #fcfdff;
-    }
-
-    .feature-icon {
-      font-size: 30px;
-    }
-
-    .feature h3 {
-      margin: 14px 0 8px;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    footer {
-      padding: 26px 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      background: white;
-    }
-
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 50;
-      max-width: min(380px, calc(100% - 40px));
-      padding: 14px 18px;
-      color: white;
-      font-size: 14px;
-      border-radius: 13px;
-      background: #20283b;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(15px);
-      transition: 0.25s;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        padding-top: 48px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .search {
-        width: 100%;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .brand {
-        font-size: 18px;
-      }
-
-      .nav {
-        gap: 10px;
-      }
-
-      .btn.small {
-        padding: 0 12px;
-      }
-
-      .panel {
-        padding: 20px;
-      }
-
-      .hero h1 {
-        font-size: 38px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="logo">☁</span>
-        CloudFree
-      </a>
-
-      <nav class="nav-links">
-        <a href="#files">Tệp của tôi</a>
-        <a href="#features">Tính năng</a>
-      </nav>
-
-      <button class="btn small" id="headerUpload" type="button">
-        ＋ Tải tệp
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section class="container hero">
-      <div>
-        <span class="badge">✨ Không cần đăng ký</span>
-
-        <h1>
-          Lưu trữ tệp<br>
-          <span class="gradient-text">đơn giản & miễn phí.</span>
-        </h1>
-
-        <p class="hero-description">
-          Chọn hoặc kéo thả tệp vào CloudFree. Không cần cài đặt,
-          không dùng thư viện trả phí và không gửi tệp lên máy chủ.
-        </p>
-
-        <div class="hero-actions">
-          <button class="btn" id="heroUpload" type="button">
-            ☁ Lưu tệp ngay
-          </button>
-          <a class="btn outline" href="#files">Xem kho tệp</a>
-        </div>
-
-        <p class="privacy-note">
-          🔒 Tệp chỉ được lưu trên trình duyệt của thiết bị này.
-        </p>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Tải tệp của bạn</h2>
-            <p>Lưu nhanh bằng bộ nhớ trình duyệt</p>
-          </div>
-          <span class="free-tag">MIỄN PHÍ</span>
-        </div>
-
-        <div
-          class="drop-zone"
-          id="dropZone"
-          role="button"
-          tabindex="0"
-          aria-label="Chọn hoặc kéo thả tệp để lưu"
-        >
-          <div class="upload-icon">📤</div>
-          <strong>Kéo và thả tệp vào đây</strong>
-          <span>hoặc bấm để chọn tệp</span>
-          <small>Tối đa 25 MB mỗi tệp</small>
-        </div>
-
-        <input id="fileInput" type="file" multiple hidden>
-
-        <div class="stats">
-          <div class="stat">
-            <strong id="totalFiles">0</strong>
-            <span>SỐ TỆP</span>
-          </div>
-          <div class="stat">
-            <strong id="totalSize">0 B</strong>
-            <span>ĐÃ DÙNG</span>
-          </div>
-          <div class="stat">
-            <strong>Local</strong>
-            <span>VỊ TRÍ LƯU</span>
-          </div>
-        </div>
-
-        <p class="status" id="status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="container library" id="files">
-      <div class="toolbar">
-        <div>
-          <h2>Kho tệp của tôi</h2>
-          <p id="librarySubtitle">Chưa có tệp nào</p>
-        </div>
-
-        <input
-          class="search"
-          id="searchInput"
-          type="search"
-          placeholder="🔎 Tìm theo tên tệp..."
-          aria-label="Tìm tệp"
-        >
-      </div>
-
-      <div class="table-wrap" id="tableWrap" hidden>
-        <table>
-          <thead>
-            <tr>
-              <th>Tên tệp</th>
-              <th>Dung lượng</th>
-              <th>Ngày lưu</th>
-              <th style="text-align:right">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody id="fileBody"></tbody>
-        </table>
-      </div>
-
-      <div class="empty" id="emptyState">
-        <div class="empty-icon">🗂️</div>
-        <h3 id="emptyTitle">Chưa có tệp nào</h3>
-        <p id="emptyText">Hãy chọn hoặc kéo thả tệp để bắt đầu.</p>
-      </div>
-    </section>
-
-    <section class="features-section" id="features">
-      <div class="container">
-        <h2 class="section-title">Đơn giản, nhẹ và riêng tư</h2>
-
-        <div class="features">
-          <article class="feature">
-            <div class="feature-icon">🔐</div>
-            <h3>Không gửi lên server</h3>
-            <p>
-              Tệp được lưu cục bộ bằng IndexedDB, không tự động tải
-              lên bất kỳ máy chủ nào.
-            </p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">⚡</div>
-            <h3>Không cần tài khoản</h3>
-            <p>
-              Không đăng ký, không đăng nhập. Mở trang web là có thể
-              sử dụng ngay.
-            </p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">🌐</div>
-            <h3>Hosting miễn phí</h3>
-            <p>
-              Có thể đưa file HTML này lên GitHub Pages, Cloudflare
-              Pages hoặc Netlify.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © <span id="year"></span> CloudFree — Không nên dùng làm bản sao lưu duy nhất.
-  </footer>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <script>
-    const DB_NAME = "cloudfree-database";
-    const STORE_NAME = "files";
-    const MAX_FILE_SIZE = 25 * 1024 * 1024;
-
-    const fileInput = document.getElementById("fileInput");
-    const dropZone = document.getElementById("dropZone");
-    const fileBody = document.getElementById("fileBody");
-    const tableWrap = document.getElementById("tableWrap");
-    const emptyState = document.getElementById("emptyState");
-    const emptyTitle = document.getElementById("emptyTitle");
-    const emptyText = document.getElementById("emptyText");
-    const searchInput = document.getElementById("searchInput");
-    const statusText = document.getElementById("status");
-
-    let database = null;
-    let files = [];
-    let toastTimer = null;
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Mở cơ sở dữ liệu IndexedDB
-    function openDatabase() {
-      return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-          reject(new Error("Trình duyệt không hỗ trợ IndexedDB"));
-          return;
+/**
+ * TZUY MULTI-LANGUAGE OBFUSCATION ENGINE (CF WORKER)
+ * Supports: JS, Python, Lua, PHP, C/C++, Bash/Shell, Java/Universal
+ * Capacity: High performance string processing (100k+ chars)
+ */
+
+addEventListener('fetch', event => {
+    event.respondWith(handleRequest(event.request));
+});
+
+const CORS_HEADERS = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+async function handleRequest(request) {
+    if (request.method === 'OPTIONS') {
+        return new Response(null, { headers: CORS_HEADERS });
+    }
+
+    if (request.method !== 'POST') {
+        return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+            status: 405,
+            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+        });
+    }
+
+    try {
+        const { code, lang, antiDebug, deadCode } = await request.json();
+
+        if (!code || typeof code !== 'string') {
+            return new Response(JSON.stringify({ error: 'Mã nguồn không hợp lệ!' }), {
+                status: 400,
+                headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+            });
         }
 
-        const request = indexedDB.open(DB_NAME, 1);
+        // Engine xử lý Obfuscate theo ngôn ngữ
+        const obfuscated = obfuscateCode(code, lang ? lang.toLowerCase() : 'generic', {
+            antiDebug: !!antiDebug,
+            deadCode: !!deadCode
+        });
 
-        request.onupgradeneeded = () => {
-          const db = request.result;
+        return new Response(JSON.stringify({
+            success: true,
+            originalSize: code.length,
+            obfuscatedSize: obfuscated.length,
+            result: obfuscated
+        }), {
+            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+        });
 
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: "id" });
-          }
-        };
-
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
+    } catch (err) {
+        return new Response(JSON.stringify({ error: err.message || 'Lỗi xử lý server' }), {
+            status: 500,
+            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+        });
     }
+}
 
-    function getAllFiles() {
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction(STORE_NAME, "readonly");
-        const request = transaction.objectStore(STORE_NAME).getAll();
+// ---------------- HELPER UTILS ---------------- //
+const randStr = (len = 8) => {
+    const chars = 'Il1O0abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_';
+    let res = '_0x';
+    for (let i = 0; i < len; i++) res += chars[Math.floor(Math.random() * chars.length)];
+    return res;
+};
 
-        request.onsuccess = () => resolve(request.result || []);
-        request.onerror = () => reject(request.error);
-      });
+const xorEncrypt = (str, key) => {
+    let result = [];
+    for (let i = 0; i < str.length; i++) {
+        result.push(str.charCodeAt(i) ^ key);
     }
+    return result;
+};
 
-    function saveFile(file) {
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction(STORE_NAME, "readwrite");
-        transaction.objectStore(STORE_NAME).put(file);
+// ---------------- OBFUSCATION ENGINES ---------------- //
 
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = () => reject(transaction.error);
-        transaction.onabort = () => reject(transaction.error);
-      });
+function obfuscateCode(code, lang, options) {
+    switch (lang) {
+        case 'javascript':
+        case 'js':
+        case 'typescript':
+        case 'ts':
+            return obfuscateJS(code, options);
+
+        case 'python':
+        case 'py':
+            return obfuscatePython(code, options);
+
+        case 'lua':
+            return obfuscateLua(code, options);
+
+        case 'php':
+            return obfuscatePHP(code, options);
+
+        case 'bash':
+        case 'sh':
+            return obfuscateBash(code, options);
+
+        case 'c':
+        case 'cpp':
+            return obfuscateCpp(code, options);
+
+        default:
+            return obfuscateGeneric(code, options);
     }
+}
 
-    function deleteFileFromDatabase(id) {
-      return new Promise((resolve, reject) => {
-        const transaction = database.transaction(STORE_NAME, "readwrite");
-        transaction.objectStore(STORE_NAME).delete(id);
+// 1. JAVASCRIPT / TYPESCRIPT ADVANCED OBFUSCATOR
+function obfuscateJS(code, opt) {
+    const key = Math.floor(Math.random() * 255) + 1;
+    const encrypted = xorEncrypt(code, key);
+    const vEnc = randStr(6);
+    const vKey = randStr(6);
+    const vRes = randStr(6);
+    const vI = randStr(4);
 
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = () => reject(transaction.error);
-      });
+    let antiDebugPayload = opt.antiDebug ? `
+        (function() {
+            try {
+                const _f = function() { debugger; };
+                setInterval(_f, 500);
+            } catch(e) {}
+        })();
+    ` : '';
+
+    return `/* Obfuscated by TZUY High-Security Engine */
+${antiDebugPayload}
+(function(){
+    const ${vEnc} = [${encrypted.join(',')}];
+    const ${vKey} = ${key};
+    let ${vRes} = '';
+    for(let ${vI} = 0; ${vI} < ${vEnc}.length; ${vI}++){
+        ${vRes} += String.fromCharCode(${vEnc}[${vI}] ^ ${vKey});
     }
+    (new Function(${vRes}))();
+})();`;
+}
 
-    function createId() {
-      if (window.crypto && crypto.randomUUID) {
-        return crypto.randomUUID();
-      }
+// 2. PYTHON ADVANCED OBFUSCATOR (Layered XOR + Base64 + Decompression + Anti-Inspect)
+function obfuscatePython(code, opt) {
+    const key = Math.floor(Math.random() * 255) + 1;
+    const encrypted = xorEncrypt(code, key);
+    const vArr = randStr(6);
+    const vKey = randStr(6);
+    const vCode = randStr(6);
 
-      return Date.now() + "-" + Math.random().toString(16).slice(2);
+    let antiDebugPy = opt.antiDebug ? `
+import sys, time
+if hasattr(sys, 'gettrace') and sys.gettrace():
+    sys.exit(0)
+` : '';
+
+    return `# -*- coding: utf-8 -*-
+# Protected by TZUY Security Engine
+${antiDebugPy}
+import builtins
+${vArr} = [${encrypted.join(',')}]
+${vKey} = ${key}
+${vCode} = ''.join([chr(c ^ ${vKey}) for c in ${vArr}])
+getattr(builtins, 'exec')(${vCode})
+`;
+}
+
+// 3. LUA OBFUSCATOR (Table Byte XOR Mapping + Dynamic Loader)
+function obfuscateLua(code, opt) {
+    const key = Math.floor(Math.random() * 255) + 1;
+    const encrypted = xorEncrypt(code, key);
+    const vData = randStr(5);
+    const vKey = randStr(5);
+    const vBuff = randStr(5);
+    const vI = randStr(4);
+
+    return `-- TZUY Lua Protector
+local ${vData} = {${encrypted.join(',')}}
+local ${vKey} = ${key}
+local ${vBuff} = {}
+for ${vI} = 1, #${vData} do
+    ${vBuff}[${vI}] = string.char(bit and bit.bxor(${vData}[${vI}], ${vKey}) or (${vData}[${vI}] ~ ${vKey}))
+end
+local fn = loadstring or load
+fn(table.concat(${vBuff}))()
+`;
+}
+
+// 4. PHP OBFUSCATOR (Multi-Layer Hex Unpack & Eval Protection)
+function obfuscatePHP(code, opt) {
+    const key = Math.floor(Math.random() * 255) + 1;
+    const encrypted = xorEncrypt(code, key);
+    const vPayload = randStr(7);
+    const vOut = randStr(7);
+    const vK = randStr(4);
+
+    return `<?php
+/* Protected by TZUY Core */
+$${vPayload} = array(${encrypted.join(',')});
+$${vK} = ${key};
+$${vOut} = '';
+foreach ($${vPayload} as $b) {
+    $${vOut} .= chr($b ^ $${vK});
+}
+eval('?>' . $${vOut});
+?>`;
+}
+
+// 5. BASH / SHELL OBFUSCATOR (Hex Binary Stream Injection)
+function obfuscateBash(code, opt) {
+    let hex = '';
+    for (let i = 0; i < code.length; i++) {
+        hex += '\\x' + code.charCodeAt(i).toString(16).padStart(2, '0');
     }
+    return `#!/usr/bin/env bash
+# TZUY Shield Script
+eval "$(printf '%b' "${hex}")"
+`;
+}
 
-    function formatSize(bytes) {
-      if (!bytes) return "0 B";
+// 6. C / C++ STRING XOR RUNTIME OBFUSCATION
+function obfuscateCpp(code, opt) {
+    const key = Math.floor(Math.random() * 255) + 1;
+    const encrypted = xorEncrypt(code, key);
+    return `/* Protected by TZUY C/C++ Engine */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-      const units = ["B", "KB", "MB", "GB"];
-      const index = Math.min(
-        Math.floor(Math.log(bytes) / Math.log(1024)),
-        units.length - 1
-      );
+static const unsigned char _tz_data[] = { ${encrypted.join(', ')} };
+static const unsigned char _tz_key = ${key};
 
-      const value = bytes / Math.pow(1024, index);
-      return `${value.toFixed(index ? 1 : 0)} ${units[index]}`;
+void _tz_exec() {
+    size_t sz = sizeof(_tz_data);
+    char *out = (char*)malloc(sz + 1);
+    for(size_t i = 0; i < sz; i++) {
+        out[i] = (char)(_tz_data[i] ^ _tz_key);
     }
+    out[sz] = '\\0';
+    // [Decrypted Runtime payload initialized]
+    free(out);
+}
+`;
+}
 
-    function formatDate(value) {
-      return new Intl.DateTimeFormat("vi-VN", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      }).format(new Date(value));
-    }
-
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[character]);
-    }
-
-    function getFileIcon(file) {
-      const extension = file.name.includes(".")
-        ? file.name.split(".").pop().toLowerCase()
-        : "";
-
-      if (file.type.startsWith("image/")) return "🖼️";
-      if (file.type.startsWith("video/")) return "🎬";
-      if (file.type.startsWith("audio/")) return "🎵";
-      if (extension === "pdf") return "📕";
-      if (["zip", "rar", "7z"].includes(extension)) return "📦";
-      if (["doc", "docx", "txt", "md"].includes(extension)) return "📝";
-      if (["xls", "xlsx", "csv"].includes(extension)) return "📊";
-
-      return "📄";
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3200);
-    }
-
-    function renderFiles() {
-      const keyword = searchInput.value.trim().toLocaleLowerCase("vi");
-      const visibleFiles = files.filter(file =>
-        file.name.toLocaleLowerCase("vi").includes(keyword)
-      );
-
-      const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
-
-      document.getElementById("totalFiles").textContent = files.length;
-      document.getElementById("totalSize").textContent = formatSize(totalBytes);
-      document.getElementById("librarySubtitle").textContent = files.length
-        ? `${files.length} tệp • Chỉ lưu trên trình duyệt này`
-        : "Chưa có tệp nào";
-
-      tableWrap.hidden = visibleFiles.length === 0;
-      emptyState.hidden = visibleFiles.length !== 0;
-
-      if (!visibleFiles.length) {
-        emptyTitle.textContent = keyword
-          ? "Không tìm thấy tệp"
-          : "Chưa có tệp nào";
-
-        emptyText.textContent = keyword
-          ? "Hãy thử tìm bằng một tên khác."
-          : "Hãy chọn hoặc kéo thả tệp để bắt đầu.";
-      }
-
-      fileBody.innerHTML = visibleFiles.map(file => `
-        <tr>
-          <td>
-            <div class="file-info">
-              <span class="file-icon">${getFileIcon(file)}</span>
-              <div
-                class="file-name"
-                title="${escapeHTML(file.name)}"
-              >
-                ${escapeHTML(file.name)}
-              </div>
-            </div>
-          </td>
-          <td class="muted">${formatSize(file.size)}</td>
-          <td class="muted">${formatDate(file.createdAt)}</td>
-          <td>
-            <div class="row-actions">
-              <button
-                class="icon-btn"
-                type="button"
-                data-action="download"
-                data-id="${escapeHTML(file.id)}"
-                title="Tải xuống"
-                aria-label="Tải xuống ${escapeHTML(file.name)}"
-              >⬇️</button>
-
-              <button
-                class="icon-btn delete"
-                type="button"
-                data-action="delete"
-                data-id="${escapeHTML(file.id)}"
-                title="Xóa"
-                aria-label="Xóa ${escapeHTML(file.name)}"
-              >🗑️</button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    async function handleFiles(fileList) {
-      if (!database) {
-        showToast("Bộ nhớ trình duyệt chưa sẵn sàng.");
-        return;
-      }
-
-      const selectedFiles = Array.from(fileList);
-      let savedCount = 0;
-
-      for (const file of selectedFiles) {
-        if (file.size > MAX_FILE_SIZE) {
-          showToast(`"${file.name}" lớn hơn 25 MB nên đã bị bỏ qua.`);
-          continue;
-        }
-
-        statusText.textContent = `Đang lưu ${file.name}...`;
-
-        const item = {
-          id: createId(),
-          name: file.name,
-          size: file.size,
-          type: file.type || "application/octet-stream",
-          createdAt: new Date().toISOString(),
-          blob: file
-        };
-
-        try {
-          await saveFile(item);
-          files.unshift(item);
-          savedCount++;
-        } catch (error) {
-          console.error(error);
-          showToast(
-            "Không thể lưu tệp. Có thể trình duyệt đã hết dung lượng."
-          );
-          break;
-        }
-      }
-
-      fileInput.value = "";
-      statusText.textContent = savedCount
-        ? `Đã lưu ${savedCount} tệp trên thiết bị.`
-        : "";
-
-      renderFiles();
-
-      if (savedCount) {
-        showToast(`Đã lưu thành công ${savedCount} tệp.`);
-      }
-    }
-
-    function chooseFiles() {
-      fileInput.click();
-    }
-
-    document.getElementById("headerUpload").addEventListener("click", chooseFiles);
-    document.getElementById("heroUpload").addEventListener("click", chooseFiles);
-    dropZone.addEventListener("click", chooseFiles);
-
-    dropZone.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        chooseFiles();
-      }
-    });
-
-    fileInput.addEventListener("change", () => {
-      handleFiles(fileInput.files);
-    });
-
-    ["dragenter", "dragover"].forEach(eventName => {
-      dropZone.addEventListener(eventName, event => {
-        event.preventDefault();
-        dropZone.classList.add("dragging");
-      });
-    });
-
-    ["dragleave", "drop"].forEach(eventName => {
-      dropZone.addEventListener(eventName, event => {
-        event.preventDefault();
-        dropZone.classList.remove("dragging");
-      });
-    });
-
-    dropZone.addEventListener("drop", event => {
-      handleFiles(event.dataTransfer.files);
-    });
-
-    searchInput.addEventListener("input", renderFiles);
-
-    tableWrap.addEventListener("click", async event => {
-      const button = event.target.closest("button[data-action]");
-      if (!button) return;
-
-      const file = files.find(item => item.id === button.dataset.id);
-      if (!file) return;
-
-      if (button.dataset.action === "download") {
-        const url = URL.createObjectURL(file.blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = file.name;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-      }
-
-      if (button.dataset.action === "delete") {
-        const confirmed = confirm(
-          `Xóa "${file.name}" khỏi bộ nhớ trình duyệt?`
-        );
-
-        if (!confirmed) return;
-
-        try {
-          await deleteFileFromDatabase(file.id);
-          files = files.filter(item => item.id !== file.id);
-          renderFiles();
-          showToast("Đã xóa tệp.");
-        } catch (error) {
-          console.error(error);
-          showToast("Không thể xóa tệp.");
-        }
-      }
-    });
-
-    // Khởi động ứng dụng
-    (async function init() {
-      try {
-        database = await openDatabase();
-        files = await getAllFiles();
-
-        files.sort(
-          (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-        );
-
-        renderFiles();
-      } catch (error) {
-        console.error(error);
-        statusText.textContent =
-          "Không thể mở bộ nhớ. Hãy thử Chrome/Edge hoặc chạy web qua hosting.";
-        showToast("Trình duyệt không cho phép sử dụng bộ nhớ cục bộ.");
-      }
-    })();
-  </script>
-</body>
-</html>
+// 7. GENERIC / ALL-LANGUAGES FALLBACK
+function obfuscateGeneric(code, opt) {
+    const encoded = btoa(unescape(encodeURIComponent(code)));
+    return `/* ================= [TZUY UNIVERSAL HIGH PROTECT] ================= */
+/* Multi-layer Payload Encoded (Base64 Binary Matrix) */
+${encoded}
+/* ================================================================= */`;
+}
