@@ -1,252 +1,220 @@
-/**
- * TZUY MULTI-LANGUAGE OBFUSCATION ENGINE (CF WORKER)
- * Supports: JS, Python, Lua, PHP, C/C++, Bash/Shell, Java/Universal
- * Capacity: High performance string processing (100k+ chars)
- */
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TZUY - Multi-Language Code Obfuscator Master</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0b0f19; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        .glow-box:focus-within { box-shadow: 0 0 25px rgba(59, 130, 246, 0.4); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col justify-between">
 
-addEventListener('fetch', event => {
-    event.respondWith(handleRequest(event.request));
-});
+    <!-- HEADER -->
+    <header class="border-b border-gray-800 bg-gray-900/50 backdrop-blur sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-shield-halved text-blue-500 text-2xl"></i>
+                <h1 class="text-xl font-extrabold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
+                    TZUY OBFUSCATOR
+                </h1>
+                <span class="text-xs bg-blue-900/60 text-blue-300 px-2 py-0.5 rounded border border-blue-700/50">v3.0 Ultra</span>
+            </div>
+            <!-- API Settings Modal Button -->
+            <button onclick="toggleModal(true)" class="text-sm bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg border border-gray-700 flex items-center gap-2 transition">
+                <i class="fa-solid fa-gear"></i> Endpoint Worker
+            </button>
+        </div>
+    </header>
 
-const CORS_HEADERS = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-};
+    <!-- MAIN BODY -->
+    <main class="max-w-7xl mx-auto w-full p-4 md:p-6 flex-1 flex flex-col gap-6">
 
-async function handleRequest(request) {
-    if (request.method === 'OPTIONS') {
-        return new Response(null, { headers: CORS_HEADERS });
-    }
+        <!-- CONTROLS ROW -->
+        <div class="bg-gray-900/70 p-4 rounded-xl border border-gray-800 flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex flex-wrap gap-4 items-center">
+                <!-- Select Language -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Ngôn ngữ nguồn:</label>
+                    <select id="langSelect" class="bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500 font-medium">
+                        <option value="javascript">JavaScript / TypeScript</option>
+                        <option value="python">Python (.py)</option>
+                        <option value="lua">Lua Script</option>
+                        <option value="php">PHP</option>
+                        <option value="bash">Bash / Shell Script</option>
+                        <option value="cpp">C / C++</option>
+                        <option value="generic">Universal / Bytecode Array</option>
+                    </select>
+                </div>
 
-    if (request.method !== 'POST') {
-        return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
-            status: 405,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+                <!-- Toggles -->
+                <div class="flex items-center space-x-4 pt-4">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="antiDebug" checked class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-0">
+                        <span class="text-xs text-gray-300 font-medium">Anti-Debugging / VM Trap</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="deadCode" checked class="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-0">
+                        <span class="text-xs text-gray-300 font-medium">XOR Poly-Protection</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="processObfuscate()" id="btnAction" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-2.5 rounded-lg shadow-lg shadow-blue-600/30 flex items-center gap-2 transition active:scale-95">
+                <i class="fa-solid fa-bolt"></i> Obfuscate Ngay
+            </button>
+        </div>
+
+        <!-- CODE WORKSPACE (SPLIT SCREEN) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1">
+            <!-- INPUT AREA -->
+            <div class="flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden glow-box">
+                <div class="bg-gray-800/60 px-4 py-2.5 border-b border-gray-800 flex justify-between items-center text-xs text-gray-400">
+                    <span class="font-bold flex items-center gap-1.5"><i class="fa-regular fa-file-code"></i> Mã gốc (Input)</span>
+                    <span id="inputStats">0 ký tự | 0 dòng</span>
+                </div>
+                <textarea id="inputCode" placeholder="Dán mã nguồn của bạn vào đây (Hỗ trợ hơn 100.000 ký tự)..." 
+                    class="w-full flex-1 p-4 bg-transparent code-font text-sm text-green-400 resize-none focus:outline-none min-h-[400px]"></textarea>
+            </div>
+
+            <!-- OUTPUT AREA -->
+            <div class="flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden glow-box">
+                <div class="bg-gray-800/60 px-4 py-2.5 border-b border-gray-800 flex justify-between items-center text-xs text-gray-400">
+                    <span class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-lock text-blue-400"></i> Kết quả Obfuscate</span>
+                    <div class="flex items-center gap-3">
+                        <span id="outputStats">0 ký tự</span>
+                        <button onclick="copyResult()" id="btnCopy" class="bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1 transition">
+                            <i class="fa-regular fa-copy"></i> Sao chép
+                        </button>
+                    </div>
+                </div>
+                <textarea id="outputCode" readonly placeholder="Mã đã mã hóa chống dịch ngược sẽ xuất hiện tại đây..." 
+                    class="w-full flex-1 p-4 bg-transparent code-font text-sm text-blue-300 resize-none focus:outline-none min-h-[400px]"></textarea>
+            </div>
+        </div>
+    </main>
+
+    <!-- CONFIG WORKER MODAL -->
+    <div id="cfgModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-gray-900 border border-gray-800 rounded-xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-server text-blue-500"></i> Cấu hình Cloudflare Worker
+            </h3>
+            <p class="text-xs text-gray-400 mb-4">Điền URL Endpoint của Worker do bạn tự triển khai:</p>
+            <input type="text" id="workerUrlInput" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-blue-500 mb-4 code-font">
+            <div class="flex justify-end gap-2">
+                <button onclick="toggleModal(false)" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs">Đóng</button>
+                <button onclick="saveWorkerUrl()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 text-center py-3 text-xs text-gray-500">
+        TZUY Security Systems &bull; High Grade Anti-Reverse Engineering Protection Engine
+    </footer>
+
+    <!-- LOGIC JS -->
+    <script>
+        const DEFAULT_WORKER_URL = "https://tzuyxhub.duy889652.workers.dev/";
+        let currentWorkerUrl = localStorage.getItem('tzuy_worker_url') || DEFAULT_WORKER_URL;
+
+        const inputCode = document.getElementById('inputCode');
+        const outputCode = document.getElementById('outputCode');
+        const inputStats = document.getElementById('inputStats');
+        const outputStats = document.getElementById('outputStats');
+        const langSelect = document.getElementById('langSelect');
+        const antiDebug = document.getElementById('antiDebug');
+        const deadCode = document.getElementById('deadCode');
+        const btnAction = document.getElementById('btnAction');
+
+        // Track stats
+        inputCode.addEventListener('input', () => {
+            const txt = inputCode.value;
+            const lines = txt ? txt.split('\n').length : 0;
+            inputStats.innerText = `${txt.length.toLocaleString()} ký tự | ${lines.toLocaleString()} dòng`;
         });
-    }
 
-    try {
-        const { code, lang, antiDebug, deadCode } = await request.json();
-
-        if (!code || typeof code !== 'string') {
-            return new Response(JSON.stringify({ error: 'Mã nguồn không hợp lệ!' }), {
-                status: 400,
-                headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
-            });
+        // Worker modal handling
+        function toggleModal(show) {
+            const m = document.getElementById('cfgModal');
+            document.getElementById('workerUrlInput').value = currentWorkerUrl;
+            m.classList.toggle('hidden', !show);
         }
 
-        // Engine xử lý Obfuscate theo ngôn ngữ
-        const obfuscated = obfuscateCode(code, lang ? lang.toLowerCase() : 'generic', {
-            antiDebug: !!antiDebug,
-            deadCode: !!deadCode
-        });
+        function saveWorkerUrl() {
+            const url = document.getElementById('workerUrlInput').value.trim();
+            if(url) {
+                currentWorkerUrl = url;
+                localStorage.setItem('tzuy_worker_url', url);
+                alert('Đã lưu Worker URL thành công!');
+                toggleModal(false);
+            }
+        }
 
-        return new Response(JSON.stringify({
-            success: true,
-            originalSize: code.length,
-            obfuscatedSize: obfuscated.length,
-            result: obfuscated
-        }), {
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
-        });
+        // Action Obfuscate
+        async function processObfuscate() {
+            const code = inputCode.value;
+            if(!code.trim()) {
+                alert('Vui lòng nhập mã nguồn cần làm rối!');
+                return;
+            }
 
-    } catch (err) {
-        return new Response(JSON.stringify({ error: err.message || 'Lỗi xử lý server' }), {
-            status: 500,
-            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
-        });
-    }
-}
+            btnAction.disabled = true;
+            btnAction.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...`;
 
-// ---------------- HELPER UTILS ---------------- //
-const randStr = (len = 8) => {
-    const chars = 'Il1O0abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_';
-    let res = '_0x';
-    for (let i = 0; i < len; i++) res += chars[Math.floor(Math.random() * chars.length)];
-    return res;
-};
-
-const xorEncrypt = (str, key) => {
-    let result = [];
-    for (let i = 0; i < str.length; i++) {
-        result.push(str.charCodeAt(i) ^ key);
-    }
-    return result;
-};
-
-// ---------------- OBFUSCATION ENGINES ---------------- //
-
-function obfuscateCode(code, lang, options) {
-    switch (lang) {
-        case 'javascript':
-        case 'js':
-        case 'typescript':
-        case 'ts':
-            return obfuscateJS(code, options);
-
-        case 'python':
-        case 'py':
-            return obfuscatePython(code, options);
-
-        case 'lua':
-            return obfuscateLua(code, options);
-
-        case 'php':
-            return obfuscatePHP(code, options);
-
-        case 'bash':
-        case 'sh':
-            return obfuscateBash(code, options);
-
-        case 'c':
-        case 'cpp':
-            return obfuscateCpp(code, options);
-
-        default:
-            return obfuscateGeneric(code, options);
-    }
-}
-
-// 1. JAVASCRIPT / TYPESCRIPT ADVANCED OBFUSCATOR
-function obfuscateJS(code, opt) {
-    const key = Math.floor(Math.random() * 255) + 1;
-    const encrypted = xorEncrypt(code, key);
-    const vEnc = randStr(6);
-    const vKey = randStr(6);
-    const vRes = randStr(6);
-    const vI = randStr(4);
-
-    let antiDebugPayload = opt.antiDebug ? `
-        (function() {
             try {
-                const _f = function() { debugger; };
-                setInterval(_f, 500);
-            } catch(e) {}
-        })();
-    ` : '';
+                const res = await fetch(currentWorkerUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        code: code,
+                        lang: langSelect.value,
+                        antiDebug: antiDebug.checked,
+                        deadCode: deadCode.checked
+                    })
+                });
 
-    return `/* Obfuscated by TZUY High-Security Engine */
-${antiDebugPayload}
-(function(){
-    const ${vEnc} = [${encrypted.join(',')}];
-    const ${vKey} = ${key};
-    let ${vRes} = '';
-    for(let ${vI} = 0; ${vI} < ${vEnc}.length; ${vI}++){
-        ${vRes} += String.fromCharCode(${vEnc}[${vI}] ^ ${vKey});
-    }
-    (new Function(${vRes}))();
-})();`;
-}
+                const data = await res.json();
+                if(data.success) {
+                    outputCode.value = data.result;
+                    outputStats.innerText = `${data.result.length.toLocaleString()} ký tự`;
+                } else {
+                    alert('Lỗi: ' + (data.error || 'Không thể obfuscate code'));
+                }
+            } catch(e) {
+                alert('Lỗi kết nối tới Worker! Kiểm tra lại Endpoint: ' + e.message);
+            } finally {
+                btnAction.disabled = false;
+                btnAction.innerHTML = `<i class="fa-solid fa-bolt"></i> Obfuscate Ngay`;
+            }
+        }
 
-// 2. PYTHON ADVANCED OBFUSCATOR (Layered XOR + Base64 + Decompression + Anti-Inspect)
-function obfuscatePython(code, opt) {
-    const key = Math.floor(Math.random() * 255) + 1;
-    const encrypted = xorEncrypt(code, key);
-    const vArr = randStr(6);
-    const vKey = randStr(6);
-    const vCode = randStr(6);
-
-    let antiDebugPy = opt.antiDebug ? `
-import sys, time
-if hasattr(sys, 'gettrace') and sys.gettrace():
-    sys.exit(0)
-` : '';
-
-    return `# -*- coding: utf-8 -*-
-# Protected by TZUY Security Engine
-${antiDebugPy}
-import builtins
-${vArr} = [${encrypted.join(',')}]
-${vKey} = ${key}
-${vCode} = ''.join([chr(c ^ ${vKey}) for c in ${vArr}])
-getattr(builtins, 'exec')(${vCode})
-`;
-}
-
-// 3. LUA OBFUSCATOR (Table Byte XOR Mapping + Dynamic Loader)
-function obfuscateLua(code, opt) {
-    const key = Math.floor(Math.random() * 255) + 1;
-    const encrypted = xorEncrypt(code, key);
-    const vData = randStr(5);
-    const vKey = randStr(5);
-    const vBuff = randStr(5);
-    const vI = randStr(4);
-
-    return `-- TZUY Lua Protector
-local ${vData} = {${encrypted.join(',')}}
-local ${vKey} = ${key}
-local ${vBuff} = {}
-for ${vI} = 1, #${vData} do
-    ${vBuff}[${vI}] = string.char(bit and bit.bxor(${vData}[${vI}], ${vKey}) or (${vData}[${vI}] ~ ${vKey}))
-end
-local fn = loadstring or load
-fn(table.concat(${vBuff}))()
-`;
-}
-
-// 4. PHP OBFUSCATOR (Multi-Layer Hex Unpack & Eval Protection)
-function obfuscatePHP(code, opt) {
-    const key = Math.floor(Math.random() * 255) + 1;
-    const encrypted = xorEncrypt(code, key);
-    const vPayload = randStr(7);
-    const vOut = randStr(7);
-    const vK = randStr(4);
-
-    return `<?php
-/* Protected by TZUY Core */
-$${vPayload} = array(${encrypted.join(',')});
-$${vK} = ${key};
-$${vOut} = '';
-foreach ($${vPayload} as $b) {
-    $${vOut} .= chr($b ^ $${vK});
-}
-eval('?>' . $${vOut});
-?>`;
-}
-
-// 5. BASH / SHELL OBFUSCATOR (Hex Binary Stream Injection)
-function obfuscateBash(code, opt) {
-    let hex = '';
-    for (let i = 0; i < code.length; i++) {
-        hex += '\\x' + code.charCodeAt(i).toString(16).padStart(2, '0');
-    }
-    return `#!/usr/bin/env bash
-# TZUY Shield Script
-eval "$(printf '%b' "${hex}")"
-`;
-}
-
-// 6. C / C++ STRING XOR RUNTIME OBFUSCATION
-function obfuscateCpp(code, opt) {
-    const key = Math.floor(Math.random() * 255) + 1;
-    const encrypted = xorEncrypt(code, key);
-    return `/* Protected by TZUY C/C++ Engine */
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-static const unsigned char _tz_data[] = { ${encrypted.join(', ')} };
-static const unsigned char _tz_key = ${key};
-
-void _tz_exec() {
-    size_t sz = sizeof(_tz_data);
-    char *out = (char*)malloc(sz + 1);
-    for(size_t i = 0; i < sz; i++) {
-        out[i] = (char)(_tz_data[i] ^ _tz_key);
-    }
-    out[sz] = '\\0';
-    // [Decrypted Runtime payload initialized]
-    free(out);
-}
-`;
-}
-
-// 7. GENERIC / ALL-LANGUAGES FALLBACK
-function obfuscateGeneric(code, opt) {
-    const encoded = btoa(unescape(encodeURIComponent(code)));
-    return `/* ================= [TZUY UNIVERSAL HIGH PROTECT] ================= */
-/* Multi-layer Payload Encoded (Base64 Binary Matrix) */
-${encoded}
-/* ================================================================= */`;
-}
+        // Copy button action
+        async function copyResult() {
+            if(!outputCode.value) return;
+            try {
+                await navigator.clipboard.writeText(outputCode.value);
+                const btn = document.getElementById('btnCopy');
+                btn.innerHTML = `<i class="fa-solid fa-check text-green-400"></i> Đã chép!`;
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-regular fa-copy"></i> Sao chép`;
+                }, 2000);
+            } catch(err) {
+                alert('Không thể sao chép tự động!');
+            }
+        }
+    </script>
+</body>
+</html>
