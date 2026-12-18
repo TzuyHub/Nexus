@@ -1,186 +1,1115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e15">
-<title>NEXUS AI — Local Chat</title>
-<style>
-:root{--bg:#0b0e15;--side:#101620;--panel:#151e2b;--panel2:#1b2635;--line:#2a3749;--txt:#edf2fa;--muted:#91a0b4;--violet:#9787ff;--cyan:#61d9d0;--green:#82dda9;--amber:#f2c477;--red:#ff8395}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}
-.app{height:100dvh;display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr)}
-header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 17px;background:#0e131c;border-bottom:1px solid var(--line);z-index:2}
-.logo{font-weight:950;letter-spacing:.12em}.logo b{color:var(--violet)}.tag{font-size:10px;border:1px solid #484071;color:#cfc8ff;background:#211e36;border-radius:20px;padding:3px 8px}
-.topstatus{margin-left:auto;color:var(--amber);font-size:11px;white-space:nowrap}.topstatus.ready{color:var(--green)}
-aside{min-height:0;background:var(--side);border-right:1px solid var(--line);padding:12px 11px;display:flex;flex-direction:column;gap:8px;overflow:auto}
-.new{width:100%;text-align:left;padding:10px;border-radius:9px;border:1px solid #514894;background:#262044;color:#eeeaff;font-weight:750}
-.label{font-size:10px;color:#7f8da2;letter-spacing:.14em;font-weight:850;margin:10px 5px 2px}
-.nav{padding:8px 9px;border-radius:7px;color:#b7c3d4;font-size:12px;cursor:pointer}.nav:hover,.nav.active{background:#222e3f;color:white}
-select,input{min-width:0;background:#151f2d;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
-.btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:11px}.btn:hover{border-color:#8273e2}.btn.primary{background:var(--violet);border-color:var(--violet);color:white;font-weight:750}
-.small{font-size:10px;color:#8291a6}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:11px 4px 3px;color:#78879c;font-size:10px}
-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.toolbar{min-height:49px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:6px 15px;color:var(--muted);font-size:11px;flex-wrap:wrap}
-.toolbar select{max-width:230px}.grow{flex:1}
-.chat{flex:1;min-height:0;overflow:auto;padding:27px 20px 18px;scroll-behavior:smooth}
-.inner{max-width:900px;margin:0 auto}
-.welcome{text-align:center;max-width:700px;margin:6vh auto 30px}.orb{width:52px;height:52px;border-radius:17px;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(135deg,#b3a6ff,#58d7ce);color:#111622;font-size:26px;font-weight:950;box-shadow:0 9px 42px #8170ff33}
-h1{font-size:30px;letter-spacing:-.045em;margin:0 0 7px}.welcome p{color:var(--muted);max-width:570px;margin:0 auto 23px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left}
-.suggest{border:1px solid var(--line);background:#131b27;border-radius:11px;padding:12px;color:#cbd5e2;font-size:12px;text-align:left}.suggest b{display:block;color:#f4f6fb;margin-bottom:3px}.suggest:hover{border-color:#786bd2}
-.message{display:flex;gap:11px;margin:22px 0;align-items:flex-start}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;background:#2a254a;color:#d9d2ff;font-size:11px;font-weight:900}.message.user .avatar{background:#1d4548;color:#8ce7da}
-.msgbody{flex:1;min-width:0}.who{font-size:10px;color:#91a0b4;margin-bottom:5px}.content{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.content p{margin:6px 0 11px}.content h1,.content h2,.content h3{font-size:17px;letter-spacing:-.01em;margin:17px 0 7px}.content ul,.content ol{padding-left:22px}.content code:not(pre code){background:#252f3e;color:#d3caff;border-radius:4px;padding:2px 5px;font:12px ui-monospace,Consolas,monospace}.content pre{position:relative;background:#080c12;border:1px solid #2b3748;border-radius:10px;padding:14px;overflow:auto;color:#d9e5f5;font:12px/1.65 ui-monospace,Consolas,monospace;white-space:pre}.copy{float:right;background:#283448;border:1px solid #3c4c62;border-radius:6px;padding:3px 7px;font-size:10px}
-.typing{color:var(--cyan);font-size:12px;padding:7px 0}
-.composerArea{padding:9px 19px 14px;background:linear-gradient(transparent,var(--bg) 12%)}
-.composer{max-width:900px;margin:auto;border:1px solid #37465c;border-radius:15px;background:#141d2a;padding:11px;box-shadow:0 10px 45px #0005}.composer:focus-within{border-color:#8173df}
-textarea{display:block;width:100%;min-height:68px;max-height:180px;resize:vertical;padding:4px;background:transparent;border:0;outline:0;color:var(--txt);font:13px/1.6 system-ui,sans-serif}
-.composefoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.send{border:0;border-radius:8px;background:var(--violet);color:white;font-weight:800;padding:8px 16px}.footnote{text-align:center;color:#68768a;font-size:10px;margin-top:7px}
-.panel{display:none;position:fixed;right:18px;top:64px;z-index:6;width:min(460px,calc(100vw - 24px));max-height:75vh;overflow:auto;background:#141e2b;border:1px solid #3a4960;border-radius:13px;padding:14px;box-shadow:0 20px 70px #000b}.panel.show{display:block}.panel h3{font-size:14px;margin:0 0 8px}.panel p{font-size:11px;color:var(--muted)}.searchResult{padding:10px 0;border-top:1px solid var(--line)}.searchResult a{font-size:12px;color:#cfc7ff;text-decoration:none}.searchResult small{display:block;color:#8e9db1;margin-top:3px}.searchResult p{margin:4px 0}
-.progress{height:5px;background:#283447;border-radius:5px;overflow:hidden;margin-top:7px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
-@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:53px minmax(0,1fr)}header{grid-column:1;padding:0 12px}.app aside{display:none}.tag{display:none}.topstatus{display:none}.toolbar{padding:7px 9px}.toolbar select{max-width:43vw}.chat{padding:18px 12px}.composerArea{padding:7px 9px 11px}.welcome{margin-top:4vh}h1{font-size:25px}.cards{grid-template-columns:1fr}.toolbar .hideMobile{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudFree - Lưu trữ tệp đơn giản và miễn phí">
+  <title>CloudFree - Lưu trữ tệp miễn phí</title>
+
+  <style>
+    :root {
+      --primary: #635bff;
+      --secondary: #00b8d9;
+      --text: #172033;
+      --muted: #69738a;
+      --background: #f6f8ff;
+      --card: #ffffff;
+      --border: #e4e8f4;
+      --danger: #e5484d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #e5e1ff 0, transparent 30%),
+        radial-gradient(circle at 95% 15%, #dff8ff 0, transparent 25%),
+        var(--background);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(228, 232, 244, 0.8);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 20px rgba(99, 91, 255, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      color: white;
+      font-weight: 700;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #8179ff);
+      box-shadow: 0 8px 20px rgba(99, 91, 255, 0.2);
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(99, 91, 255, 0.28);
+    }
+
+    .btn.small {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    .btn.outline {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: white;
+      box-shadow: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 54px;
+      padding: 72px 0 58px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 8px 13px;
+      color: #5148d8;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #dcd8ff;
+      border-radius: 999px;
+      background: #efedff;
+    }
+
+    .hero h1 {
+      margin: 18px 0;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-description {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .privacy-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Upload card */
+    .panel {
+      padding: 26px;
+      border: 1px solid rgba(228, 232, 244, 0.9);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 24px 70px rgba(40, 50, 90, 0.12);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .panel-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .free-tag {
+      padding: 6px 10px;
+      color: #087f5b;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-radius: 999px;
+      background: #e5f8f0;
+    }
+
+    .drop-zone {
+      padding: 32px 18px;
+      text-align: center;
+      border: 2px dashed #cbd2e5;
+      border-radius: 18px;
+      background: #fafbff;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragging {
+      border-color: var(--primary);
+      background: #f2f0ff;
+      transform: translateY(-2px);
+    }
+
+    .upload-icon {
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .drop-zone strong,
+    .drop-zone span,
+    .drop-zone small {
+      display: block;
+    }
+
+    .drop-zone span {
+      margin-top: 7px;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .drop-zone small {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 14px 8px;
+      text-align: center;
+      border-radius: 13px;
+      background: #f5f7fc;
+    }
+
+    .stat strong,
+    .stat span {
+      display: block;
+    }
+
+    .stat strong {
+      overflow: hidden;
+      font-size: 17px;
+      text-overflow: ellipsis;
+    }
+
+    .stat span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .status {
+      min-height: 18px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* File library */
+    .library {
+      padding: 22px 0 70px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .toolbar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .search {
+      width: min(320px, 100%);
+      padding: 12px 15px;
+      outline: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.1);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 10px 35px rgba(40, 50, 90, 0.06);
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #fafbfe;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #fbfbff;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      border-radius: 11px;
+      background: #f0f2fa;
+    }
+
+    .file-name {
+      max-width: 330px;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: #f1efff;
+    }
+
+    .icon-btn.delete:hover {
+      border-color: #ffc9c9;
+      background: #fff0f0;
+    }
+
+    .empty {
+      padding: 55px 20px;
+      text-align: center;
+      border: 1px dashed #ccd3e5;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .empty-icon {
+      font-size: 44px;
+    }
+
+    .empty h3 {
+      margin-bottom: 8px;
+    }
+
+    .empty p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features-section {
+      padding: 65px 0;
+      background: white;
+    }
+
+    .section-title {
+      margin: 0 0 30px;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #fcfdff;
+    }
+
+    .feature-icon {
+      font-size: 30px;
+    }
+
+    .feature h3 {
+      margin: 14px 0 8px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    footer {
+      padding: 26px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: min(380px, calc(100% - 40px));
+      padding: 14px 18px;
+      color: white;
+      font-size: 14px;
+      border-radius: 13px;
+      background: #20283b;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 48px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 18px;
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .btn.small {
+        padding: 0 12px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<header><div class="logo">NEXUS <b>AI</b></div><span class="tag">LOCAL MODEL · NO API KEY</span><span class="topstatus" id="topStatus">● Model chưa tải</span><button class="btn" id="newChat">＋ Chat mới</button></header>
-<aside>
-<button class="new" id="newChatSide">＋ Cuộc trò chuyện mới</button>
-<div class="label">CHẾ ĐỘ</div>
-<div class="nav active" data-mode="general">✦ Trợ lý tổng quát</div>
-<div class="nav" data-mode="coding">⌘ Lập trình & kỹ thuật</div>
-<div class="nav" data-mode="roblox">▣ Roblox / Luau</div>
-<div class="nav" data-mode="reason">◈ Suy luận chuyên sâu</div>
-<div class="nav" data-mode="research">⌕ Nghiên cứu & kiểm chứng</div>
-<div class="nav" data-mode="debug">⌁ Debug & bảo mật</div>
-<div class="label">MÔ HÌNH CHẠY TRÊN THIẾT BỊ</div>
-<select id="model" style="width:100%">
-<option value="Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC">Mobile · Qwen Coder 0.5B (~945 MB)</option>
-<option value="Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC">Balanced · Qwen Coder 1.5B (~1.6 GB)</option>
-<option value="Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC">PC · Qwen Coder 3B (~2.5 GB)</option>
-<option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">General · Qwen 3B (~2.5 GB)</option>
-<option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">General · Qwen 1.5B (~1.6 GB)</option>
-<option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">General · Qwen 0.5B (~945 MB)</option>
-</select>
-<button class="btn primary" id="loadModel" style="width:100%">↓ Tải / khởi động model</button>
-<div class="small" id="modelStatus">Chưa có model hoạt động. Trình duyệt cần WebGPU.</div><div class="progress"><i id="bar"></i></div>
-<div class="label">LIVE RESEARCH WORKER (TÙY CHỌN)</div>
-<input id="workerUrl" placeholder="https://your-worker.workers.dev" style="width:100%">
-<button class="btn" id="saveWorker" style="width:100%">Lưu địa chỉ Worker</button>
-<div class="small">Không có Worker: chỉ mở tìm kiếm nền tảng. Có Worker: chatbot lấy được snippets từ web.</div>
-<div class="label">HỘI THOẠI</div><div id="history" class="small">Lịch sử cục bộ</div>
-<div class="sidefoot">Chat sinh câu trả lời bằng model local, không dùng API AI.<br>Model tải một lần và được cache nếu trình duyệt cho phép.</div>
-</aside>
-<main>
-<div class="toolbar"><span>MODE</span><select id="modeSelect"><option value="general">General</option><option value="coding">Coding</option><option value="roblox">Roblox / Luau</option><option value="reason">Deep Think</option><option value="research">Research</option><option value="debug">Debug</option></select><span>·</span><span id="modelLabel">Qwen Coder 0.5B</span><span class="grow"></span><button class="btn hideMobile" id="searchButton">⌕ Tìm kiếm web</button><button class="btn hideMobile" id="exportButton">Xuất chat</button></div>
-<div class="chat" id="chat"><div class="inner">
-<div class="welcome" id="welcome"><div class="orb">N</div><h1>Xin chào. Mình là NEXUS.</h1><p>Chatbot AI dùng mô hình mã nguồn mở chạy ngay trong trình duyệt. Hãy tải model trước, sau đó gửi yêu cầu như một cuộc trò chuyện bình thường.</p>
-<div class="cards">
-<button class="suggest" data-prompt="Hãy thiết kế hệ thống Roblox có DataStore, RemoteEvent, phân quyền server và xử lý lỗi. Đưa ra kiến trúc và ví dụ Luau."><b>▣ Roblox Engineering</b>Thiết kế hệ thống Roblox và Luau.</button>
-<button class="suggest" data-prompt="Hãy tạo một website hoàn chỉnh. Phân tích yêu cầu, đề xuất cấu trúc file và viết code từng file."><b>⌘ Build software</b>Xây dựng dự án nhiều file.</button>
-<button class="suggest" data-prompt="Tìm nguyên nhân lỗi trong code này, đề xuất bản sửa và test hồi quy:\n\nDán code tại đây"><b>⌁ Debug code</b>Nguyên nhân gốc và cách sửa.</button>
-<button class="suggest" data-prompt="Phân tích vấn đề sau bằng nhiều giả thuyết, đánh giá ưu nhược điểm và nêu kết luận:\n\n"><b>◈ Deep reasoning</b>Giải quyết bài toán phức tạp.</button>
-</div></div>
-<div id="messages"></div></div></div>
-<div class="composerArea"><div class="composer"><textarea id="prompt" placeholder="Nhắn NEXUS... (Enter để gửi, Shift + Enter xuống dòng)"></textarea><div class="composefoot"><button class="btn" id="contextButton">＋ Thêm ngữ cảnh</button><button class="btn" id="thinkButton">◈ Deep Think: OFF</button><span class="grow"></span><span class="small" id="chatState">Chưa tải model</span><button class="send" id="sendButton">Gửi ↑</button></div></div><div class="footnote">Không API key · Không dùng máy chủ AI · Web search cần Worker tùy chọn · Kết quả phụ thuộc model và thiết bị</div></div>
-</main>
-</div>
-<div class="panel" id="searchPanel">
-<h3>⌕ NEXUS Live Research</h3>
-<p>Tìm kiếm không cần API key qua Cloudflare Worker tự triển khai. Nếu chưa cấu hình Worker, các nút dưới sẽ mở trang tìm kiếm trực tiếp.</p>
-<input id="searchQuery" placeholder="Nhập nội dung cần tìm..." style="width:100%">
-<div style="display:flex;gap:7px;margin-top:8px"><button class="btn primary" id="runSearch">Tìm trên web</button><button class="btn" id="closeSearch">Đóng</button></div>
-<div id="searchResults"></div>
-<div id="fallbackLinks" style="display:none"></div>
-</div>
-<script type="module">
-const $=s=>document.querySelector(s);
-const MODES={
- general:"Bạn là NEXUS, trợ lý AI hữu ích. Trả lời bằng tiếng Việt tự nhiên. Ưu tiên chính xác, thực tế, nêu rõ điều chưa chắc chắn.",
- coding:"Bạn là kỹ sư phần mềm giàu kinh nghiệm. Khi viết code, đưa code đầy đủ, đường dẫn file, cách chạy, xử lý lỗi, edge cases, bảo mật và test. Không nói đã chạy thử nếu chưa chạy.",
- roblox:"Bạn là chuyên gia Roblox Studio và Luau. Giải thích server/client, replication, RemoteEvent, RemoteFunction, DataStore, hiệu năng và bảo mật. Chỉ đưa giải pháp hợp lệ cho game do người dùng sở hữu hoặc được phép kiểm thử.",
- reason:"Bạn là chuyên gia giải quyết vấn đề. Chia nhỏ bài toán, nêu giả định, so sánh phương án, tự kiểm tra mâu thuẫn và đưa kết luận có căn cứ. Không trình bày độc thoại nội tâm riêng tư; hãy trình bày tóm tắt lập luận có thể kiểm chứng.",
- research:"Bạn là trợ lý nghiên cứu. Phân biệt dữ kiện và suy luận, kiểm tra ngày tháng, đánh giá nguồn và độ tin cậy. Không bịa nguồn hay nói đã truy cập web khi chưa có dữ liệu web.",
- debug:"Bạn là chuyên gia debug và review bảo mật. Tìm nguyên nhân gốc, chỉ rõ tác động, cách tái hiện, bản vá tối thiểu và test hồi quy."
-};
-let engine=null, webllm=null, busy=false, mode='general', deep=false, extraContext='', searchContext='', history=[], currentId=Date.now();
-const conversation=[];
-function status(text,kind=''){ $('#modelStatus').textContent=text; $('#chatState').textContent=engine?'Model sẵn sàng':'Chưa tải model'; $('#topStatus').textContent=engine?'● Model sẵn sàng':'● Model chưa tải'; $('#topStatus').className='topstatus '+(engine?'ready':''); }
-function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
-function md(s){
- const blocks=[]; let x=String(s).replace(/\r/g,'').replace(/```([\w.+-]*)\n?([\s\S]*?)```/g,(_,lang,code)=>{blocks.push(`<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>${esc(code.replace(/\n$/,''))}</code></pre>`);return `@@CODE${blocks.length-1}@@`;});
- x=esc(x);
- x=x.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>');
- x=x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
- x=x.replace(/^\s*[-*] (.*)$/gm,'<li>$1</li>').replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
- x=x.split(/\n{2,}/).map(p=>/^<(h[1-3]|ul|pre)/.test(p)?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
- x=x.replace(/@@CODE(\d+)@@/g,(_,i)=>blocks[Number(i)]);return x;
-}
-window.copyCode=b=>navigator.clipboard?.writeText(b.parentElement.querySelector('code').innerText).then(()=>b.textContent='Đã copy');
-function addMessage(role,text,save=true){
- $('#welcome').style.display='none';const el=document.createElement('div');el.className='message '+(role==='user'?'user':'');
- el.innerHTML=`<div class="avatar">${role==='user'?'YOU':'N'}</div><div class="msgbody"><div class="who">${role==='user'?'Bạn':'NEXUS · '+$('#model').selectedOptions[0].text}</div><div class="content">${md(text)}</div></div>`;
- $('#messages').append(el);$('#chat').scrollTop=$('#chat').scrollHeight;
- if(save){conversation.push({role:role==='user'?'user':'assistant',content:text});persist();}
- return el;
-}
-function persist(){try{const all=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]');const record={id:currentId,title:conversation.find(x=>x.role==='user')?.content.slice(0,55)||'Cuộc trò chuyện',messages:conversation};const filtered=all.filter(x=>x.id!==currentId);filtered.unshift(record);localStorage.setItem('nexus_fixed_chats',JSON.stringify(filtered.slice(0,15)));renderHistory();}catch(e){status('Không lưu được lịch sử: '+e.message);}}
-function renderHistory(){try{const a=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]');$('#history').innerHTML=a.map(x=>`<div class="nav" data-chat="${x.id}">◷ ${esc(x.title)}</div>`).join('')||'Chưa có hội thoại';$('#history').querySelectorAll('[data-chat]').forEach(n=>n.onclick=()=>loadHistory(Number(n.dataset.chat)));}catch{}}
-function loadHistory(id){const a=JSON.parse(localStorage.getItem('nexus_fixed_chats')||'[]'),item=a.find(x=>x.id===id);if(!item)return;currentId=id;conversation.splice(0,conversation.length,...item.messages);$('#messages').innerHTML='';$('#welcome').style.display='none';for(const m of item.messages){const el=document.createElement('div');el.className='message '+(m.role==='user'?'user':'');el.innerHTML=`<div class="avatar">${m.role==='user'?'YOU':'N'}</div><div class="msgbody"><div class="who">${m.role==='user'?'Bạn':'NEXUS'}</div><div class="content">${md(m.content)}</div></div>`;$('#messages').append(el);}$('#chat').scrollTop=$('#chat').scrollHeight;}
-async function loadModel(){
- if(busy)return;busy=true;$('#loadModel').disabled=true;$('#bar').style.width='3%';status('Đang kiểm tra WebGPU...');
- try{
-  if(!navigator.gpu)throw new Error('Trình duyệt này không cung cấp WebGPU. Hãy thử Chrome/Edge mới trên thiết bị tương thích. Nếu Android không có WebGPU, model local trong trình duyệt sẽ không chạy được.');
-  if(!webllm){status('Đang tải WebLLM runtime...');webllm=await import('https://esm.run/@mlc-ai/web-llm');}
-  if(engine){try{await engine.unload();}catch{}engine=null;}
-  const modelId=$('#model').value;const worker=new Worker(new URL('./nexus-llm-worker.js',location.href),{type:'module'});
-  status('Đang tải model xuống thiết bị. Lần đầu có thể lâu...');
-  engine=await webllm.CreateWebWorkerMLCEngine(worker,modelId,{initProgressCallback:p=>{const n=Math.round((p.progress||0)*100);$('#bar').style.width=n+'%';status(p.text||('Đang tải model '+n+'%'));}});
-  $('#bar').style.width='100%';$('#modelLabel').textContent=$('#model').selectedOptions[0].text;status('Model đã tải và sẵn sàng.');
- }catch(e){engine=null;$('#bar').style.width='0%';status('Không tải được model: '+e.message);addMessage('assistant','**Không khởi động được AI local.**\n\n'+e.message+'\n\nKiểm tra WebGPU, dung lượng bộ nhớ, kết nối tải model và thử model nhỏ hơn. Không có model hoạt động thì chat sẽ không giả vờ trả lời.');}
- finally{busy=false;$('#loadModel').disabled=false;}
-}
-async function send(){
- const box=$('#prompt'),q=box.value.trim();if(!q||busy)return;
- if(!engine){addMessage('user',q);addMessage('assistant','Mình chưa thể trả lời vì model AI chưa được khởi động. Hãy nhấn **Tải / khởi động model** và đợi đến khi trạng thái báo sẵn sàng.');box.value='';return;}
- box.value='';addMessage('user',q,false);conversation.push({role:'user',content:(searchContext?'KẾT QUẢ TÌM KIẾM WEB (cần kiểm tra nguồn và ngày):\n'+searchContext+'\n\n':'')+(extraContext?'NGỮ CẢNH NGƯỜI DÙNG ĐƯA:\n'+extraContext+'\n\n':'')+q});searchContext='';
- busy=true;$('#sendButton').disabled=true;const wait=document.createElement('div');wait.className='typing';wait.textContent='NEXUS đang tạo câu trả lời từ model local...';$('#messages').append(wait);
- try{
-  const sys=MODES[mode]+(deep?'\nHãy xử lý kỹ: xác định mục tiêu, giả định, các trường hợp biên, phương án thay thế và tự rà soát câu trả lời trước khi kết luận. Nêu tóm tắt các bước kiểm chứng, không bịa việc đã thực thi.':'');
-  const msgs=[{role:'system',content:sys},...conversation.slice(-18)];
-  const stream=await engine.chat.completions.create({messages:msgs,temperature:deep?0.35:0.65,max_tokens:deep?1800:1300,stream:true});
-  let answer='';const content=document.createElement('div');content.className='content';wait.textContent='NEXUS đang viết...';
-  for await(const chunk of stream){answer+=chunk.choices?.[0]?.delta?.content||'';content.innerHTML=md(answer);$('#chat').scrollTop=$('#chat').scrollHeight;}
-  wait.remove();const wrap=document.createElement('div');wrap.className='message';wrap.innerHTML=`<div class="avatar">N</div><div class="msgbody"><div class="who">NEXUS · ${esc($('#model').selectedOptions[0].text)}</div></div>`;wrap.querySelector('.msgbody').append(content);$('#messages').append(wrap);conversation.push({role:'assistant',content:answer||'Model không trả về nội dung.'});persist();
- }catch(e){wait.remove();addMessage('assistant','**Lỗi khi model tạo câu trả lời:** '+e.message+'\n\nBạn có thể thử tải lại model nhỏ hơn hoặc tải lại trang.');}
- finally{busy=false;$('#sendButton').disabled=false;$('#chat').scrollTop=$('#chat').scrollHeight;}
-}
-function newChat(){conversation.length=0;currentId=Date.now();$('#messages').innerHTML='';$('#welcome').style.display='block';$('#prompt').value='';searchContext='';extraContext='';}
-function setMode(m){mode=m;$('#modeSelect').value=m;document.querySelectorAll('[data-mode]').forEach(n=>n.classList.toggle('active',n.dataset.mode===m));}
-document.querySelectorAll('[data-mode]').forEach(n=>n.onclick=()=>setMode(n.dataset.mode));
-$('#modeSelect').onchange=e=>setMode(e.target.value);
-document.querySelectorAll('.suggest').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;$('#prompt').focus();});
-$('#loadModel').onclick=loadModel;$('#sendButton').onclick=send;$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-$('#thinkButton').onclick=()=>{deep=!deep;$('#thinkButton').textContent='◈ Deep Think: '+(deep?'ON':'OFF');$('#thinkButton').style.borderColor=deep?'#8f80ff':'';};
-$('#newChat').onclick=$('#newChatSide').onclick=newChat;
-$('#contextButton').onclick=()=>{const t=prompt('Dán code, log, tài liệu hoặc nội dung web cần làm ngữ cảnh:');if(t){extraContext=(extraContext+'\n\n'+t).slice(-30000);$('#chatState').textContent='Đã thêm ngữ cảnh';}};
-$('#exportButton').onclick=()=>{const blob=new Blob([JSON.stringify({app:'NEXUS AI',exported:new Date().toISOString(),messages:conversation},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-chat.json';a.click();URL.revokeObjectURL(a.href);};
-$('#saveWorker').onclick=()=>{const u=$('#workerUrl').value.trim().replace(/\/+$/,'');try{if(u)new URL(u);localStorage.setItem('nexus_worker_url',u);status(u?'Đã lưu Search Worker.':'Đã xóa Search Worker.');}catch{status('URL Worker không hợp lệ.');}};
-$('#workerUrl').value=localStorage.getItem('nexus_worker_url')||'';
-const panel=$('#searchPanel');function openSearch(){panel.classList.toggle('show');if(panel.classList.contains('show'))$('#searchQuery').focus();}
-$('#searchButton').onclick=openSearch;$('#closeSearch').onclick=()=>panel.classList.remove('show');
-function fallbackSearch(q){const e=encodeURIComponent(q);const sites=[['Google','https://www.google.com/search?q='+e],['Bing','https://www.bing.com/search?q='+e],['Reddit','https://www.reddit.com/search/?q='+e],['GitHub','https://github.com/search?q='+e],['Roblox DevForum','https://devforum.roblox.com/search?q='+e],['Stack Overflow','https://stackoverflow.com/search?q='+e],['YouTube','https://www.youtube.com/results?search_query='+e]];$('#fallbackLinks').style.display='grid';$('#fallbackLinks').style.gridTemplateColumns='1fr 1fr';$('#fallbackLinks').style.gap='7px';$('#fallbackLinks').innerHTML=sites.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" style="padding:8px;border:1px solid var(--line);border-radius:8px;color:#d0c8ff;text-decoration:none;font-size:11px">${n} ↗</a>`).join('');}
-$('#runSearch').onclick=async()=>{
- const q=$('#searchQuery').value.trim();if(!q)return;const root=$('#workerUrl').value.trim().replace(/\/+$/,'');$('#searchResults').innerHTML='<div class="typing">Đang tìm kiếm...</div>';$('#fallbackLinks').style.display='none';
- if(!root){$('#searchResults').innerHTML='<p>Chưa cấu hình Worker. Có thể mở tìm kiếm trực tiếp bên dưới; nội dung sẽ không tự đưa vào chat.</p>';fallbackSearch(q);return;}
- try{
-  const r=await fetch(root+'/search?q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
-  if(!r.ok)throw new Error('Worker trả về HTTP '+r.status);const data=await r.json();if(!data.results?.length)throw new Error(data.error||'Không có kết quả từ công cụ tìm kiếm.');
-  $('#searchResults').innerHTML=data.results.map((x,i)=>`<div class="searchResult"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a><small>${esc(x.domain||'')}</small><p>${esc(x.snippet||'')}</p></div>`).join('');
-  searchContext=data.results.map((x,i)=>`[${i+1}] ${x.title}\nURL: ${x.url}\n${x.snippet||''}`).join('\n\n');
-  const use=document.createElement('button');use.className='btn primary';use.style.marginTop='10px';use.textContent='Đưa kết quả vào ngữ cảnh chat';use.onclick=()=>{panel.classList.remove('show');$('#prompt').value='Hãy tổng hợp, đối chiếu và phân tích các nguồn tìm kiếm vừa lấy. Kiểm tra ngày và độ tin cậy, ghi rõ điều chưa xác minh.';$('#prompt').focus();};$('#searchResults').append(use);
- }catch(e){$('#searchResults').innerHTML='<p>Không lấy được kết quả tự động: '+esc(e.message)+'. Hãy dùng liên kết tìm kiếm trực tiếp; có thể trang nguồn chặn Worker hoặc giới hạn truy cập.</p>';fallbackSearch(q);}
-};
-renderHistory();status('Model chưa tải. Chọn model rồi nhấn Tải / khởi động model.');
-</script>
-</body></html>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo">☁</span>
+        CloudFree
+      </a>
+
+      <nav class="nav-links">
+        <a href="#files">Tệp của tôi</a>
+        <a href="#features">Tính năng</a>
+      </nav>
+
+      <button class="btn small" id="headerUpload" type="button">
+        ＋ Tải tệp
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <span class="badge">✨ Không cần đăng ký</span>
+
+        <h1>
+          Lưu trữ tệp<br>
+          <span class="gradient-text">đơn giản & miễn phí.</span>
+        </h1>
+
+        <p class="hero-description">
+          Chọn hoặc kéo thả tệp vào CloudFree. Không cần cài đặt,
+          không dùng thư viện trả phí và không gửi tệp lên máy chủ.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn" id="heroUpload" type="button">
+            ☁ Lưu tệp ngay
+          </button>
+          <a class="btn outline" href="#files">Xem kho tệp</a>
+        </div>
+
+        <p class="privacy-note">
+          🔒 Tệp chỉ được lưu trên trình duyệt của thiết bị này.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Tải tệp của bạn</h2>
+            <p>Lưu nhanh bằng bộ nhớ trình duyệt</p>
+          </div>
+          <span class="free-tag">MIỄN PHÍ</span>
+        </div>
+
+        <div
+          class="drop-zone"
+          id="dropZone"
+          role="button"
+          tabindex="0"
+          aria-label="Chọn hoặc kéo thả tệp để lưu"
+        >
+          <div class="upload-icon">📤</div>
+          <strong>Kéo và thả tệp vào đây</strong>
+          <span>hoặc bấm để chọn tệp</span>
+          <small>Tối đa 25 MB mỗi tệp</small>
+        </div>
+
+        <input id="fileInput" type="file" multiple hidden>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalFiles">0</strong>
+            <span>SỐ TỆP</span>
+          </div>
+          <div class="stat">
+            <strong id="totalSize">0 B</strong>
+            <span>ĐÃ DÙNG</span>
+          </div>
+          <div class="stat">
+            <strong>Local</strong>
+            <span>VỊ TRÍ LƯU</span>
+          </div>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="container library" id="files">
+      <div class="toolbar">
+        <div>
+          <h2>Kho tệp của tôi</h2>
+          <p id="librarySubtitle">Chưa có tệp nào</p>
+        </div>
+
+        <input
+          class="search"
+          id="searchInput"
+          type="search"
+          placeholder="🔎 Tìm theo tên tệp..."
+          aria-label="Tìm tệp"
+        >
+      </div>
+
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Tên tệp</th>
+              <th>Dung lượng</th>
+              <th>Ngày lưu</th>
+              <th style="text-align:right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="fileBody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty" id="emptyState">
+        <div class="empty-icon">🗂️</div>
+        <h3 id="emptyTitle">Chưa có tệp nào</h3>
+        <p id="emptyText">Hãy chọn hoặc kéo thả tệp để bắt đầu.</p>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="container">
+        <h2 class="section-title">Đơn giản, nhẹ và riêng tư</h2>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Không gửi lên server</h3>
+            <p>
+              Tệp được lưu cục bộ bằng IndexedDB, không tự động tải
+              lên bất kỳ máy chủ nào.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Không cần tài khoản</h3>
+            <p>
+              Không đăng ký, không đăng nhập. Mở trang web là có thể
+              sử dụng ngay.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">🌐</div>
+            <h3>Hosting miễn phí</h3>
+            <p>
+              Có thể đưa file HTML này lên GitHub Pages, Cloudflare
+              Pages hoặc Netlify.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> CloudFree — Không nên dùng làm bản sao lưu duy nhất.
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const DB_NAME = "cloudfree-database";
+    const STORE_NAME = "files";
+    const MAX_FILE_SIZE = 25 * 1024 * 1024;
+
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+    const fileBody = document.getElementById("fileBody");
+    const tableWrap = document.getElementById("tableWrap");
+    const emptyState = document.getElementById("emptyState");
+    const emptyTitle = document.getElementById("emptyTitle");
+    const emptyText = document.getElementById("emptyText");
+    const searchInput = document.getElementById("searchInput");
+    const statusText = document.getElementById("status");
+
+    let database = null;
+    let files = [];
+    let toastTimer = null;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mở cơ sở dữ liệu IndexedDB
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("Trình duyệt không hỗ trợ IndexedDB"));
+          return;
+        }
+
+        const request = indexedDB.open(DB_NAME, 1);
+
+        request.onupgradeneeded = () => {
+          const db = request.result;
+
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function getAllFiles() {
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(STORE_NAME, "readonly");
+        const request = transaction.objectStore(STORE_NAME).getAll();
+
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function saveFile(file) {
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(STORE_NAME, "readwrite");
+        transaction.objectStore(STORE_NAME).put(file);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+      });
+    }
+
+    function deleteFileFromDatabase(id) {
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(STORE_NAME, "readwrite");
+        transaction.objectStore(STORE_NAME).delete(id);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+
+    function createId() {
+      if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+
+      return Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "0 B";
+
+      const units = ["B", "KB", "MB", "GB"];
+      const index = Math.min(
+        Math.floor(Math.log(bytes) / Math.log(1024)),
+        units.length - 1
+      );
+
+      const value = bytes / Math.pow(1024, index);
+      return `${value.toFixed(index ? 1 : 0)} ${units[index]}`;
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(value));
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    function getFileIcon(file) {
+      const extension = file.name.includes(".")
+        ? file.name.split(".").pop().toLowerCase()
+        : "";
+
+      if (file.type.startsWith("image/")) return "🖼️";
+      if (file.type.startsWith("video/")) return "🎬";
+      if (file.type.startsWith("audio/")) return "🎵";
+      if (extension === "pdf") return "📕";
+      if (["zip", "rar", "7z"].includes(extension)) return "📦";
+      if (["doc", "docx", "txt", "md"].includes(extension)) return "📝";
+      if (["xls", "xlsx", "csv"].includes(extension)) return "📊";
+
+      return "📄";
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    function renderFiles() {
+      const keyword = searchInput.value.trim().toLocaleLowerCase("vi");
+      const visibleFiles = files.filter(file =>
+        file.name.toLocaleLowerCase("vi").includes(keyword)
+      );
+
+      const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+
+      document.getElementById("totalFiles").textContent = files.length;
+      document.getElementById("totalSize").textContent = formatSize(totalBytes);
+      document.getElementById("librarySubtitle").textContent = files.length
+        ? `${files.length} tệp • Chỉ lưu trên trình duyệt này`
+        : "Chưa có tệp nào";
+
+      tableWrap.hidden = visibleFiles.length === 0;
+      emptyState.hidden = visibleFiles.length !== 0;
+
+      if (!visibleFiles.length) {
+        emptyTitle.textContent = keyword
+          ? "Không tìm thấy tệp"
+          : "Chưa có tệp nào";
+
+        emptyText.textContent = keyword
+          ? "Hãy thử tìm bằng một tên khác."
+          : "Hãy chọn hoặc kéo thả tệp để bắt đầu.";
+      }
+
+      fileBody.innerHTML = visibleFiles.map(file => `
+        <tr>
+          <td>
+            <div class="file-info">
+              <span class="file-icon">${getFileIcon(file)}</span>
+              <div
+                class="file-name"
+                title="${escapeHTML(file.name)}"
+              >
+                ${escapeHTML(file.name)}
+              </div>
+            </div>
+          </td>
+          <td class="muted">${formatSize(file.size)}</td>
+          <td class="muted">${formatDate(file.createdAt)}</td>
+          <td>
+            <div class="row-actions">
+              <button
+                class="icon-btn"
+                type="button"
+                data-action="download"
+                data-id="${escapeHTML(file.id)}"
+                title="Tải xuống"
+                aria-label="Tải xuống ${escapeHTML(file.name)}"
+              >⬇️</button>
+
+              <button
+                class="icon-btn delete"
+                type="button"
+                data-action="delete"
+                data-id="${escapeHTML(file.id)}"
+                title="Xóa"
+                aria-label="Xóa ${escapeHTML(file.name)}"
+              >🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleFiles(fileList) {
+      if (!database) {
+        showToast("Bộ nhớ trình duyệt chưa sẵn sàng.");
+        return;
+      }
+
+      const selectedFiles = Array.from(fileList);
+      let savedCount = 0;
+
+      for (const file of selectedFiles) {
+        if (file.size > MAX_FILE_SIZE) {
+          showToast(`"${file.name}" lớn hơn 25 MB nên đã bị bỏ qua.`);
+          continue;
+        }
+
+        statusText.textContent = `Đang lưu ${file.name}...`;
+
+        const item = {
+          id: createId(),
+          name: file.name,
+          size: file.size,
+          type: file.type || "application/octet-stream",
+          createdAt: new Date().toISOString(),
+          blob: file
+        };
+
+        try {
+          await saveFile(item);
+          files.unshift(item);
+          savedCount++;
+        } catch (error) {
+          console.error(error);
+          showToast(
+            "Không thể lưu tệp. Có thể trình duyệt đã hết dung lượng."
+          );
+          break;
+        }
+      }
+
+      fileInput.value = "";
+      statusText.textContent = savedCount
+        ? `Đã lưu ${savedCount} tệp trên thiết bị.`
+        : "";
+
+      renderFiles();
+
+      if (savedCount) {
+        showToast(`Đã lưu thành công ${savedCount} tệp.`);
+      }
+    }
+
+    function chooseFiles() {
+      fileInput.click();
+    }
+
+    document.getElementById("headerUpload").addEventListener("click", chooseFiles);
+    document.getElementById("heroUpload").addEventListener("click", chooseFiles);
+    dropZone.addEventListener("click", chooseFiles);
+
+    dropZone.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        chooseFiles();
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      handleFiles(fileInput.files);
+    });
+
+    ["dragenter", "dragover"].forEach(eventName => {
+      dropZone.addEventListener(eventName, event => {
+        event.preventDefault();
+        dropZone.classList.add("dragging");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(eventName => {
+      dropZone.addEventListener(eventName, event => {
+        event.preventDefault();
+        dropZone.classList.remove("dragging");
+      });
+    });
+
+    dropZone.addEventListener("drop", event => {
+      handleFiles(event.dataTransfer.files);
+    });
+
+    searchInput.addEventListener("input", renderFiles);
+
+    tableWrap.addEventListener("click", async event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const file = files.find(item => item.id === button.dataset.id);
+      if (!file) return;
+
+      if (button.dataset.action === "download") {
+        const url = URL.createObjectURL(file.blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = file.name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      if (button.dataset.action === "delete") {
+        const confirmed = confirm(
+          `Xóa "${file.name}" khỏi bộ nhớ trình duyệt?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+          await deleteFileFromDatabase(file.id);
+          files = files.filter(item => item.id !== file.id);
+          renderFiles();
+          showToast("Đã xóa tệp.");
+        } catch (error) {
+          console.error(error);
+          showToast("Không thể xóa tệp.");
+        }
+      }
+    });
+
+    // Khởi động ứng dụng
+    (async function init() {
+      try {
+        database = await openDatabase();
+        files = await getAllFiles();
+
+        files.sort(
+          (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+        renderFiles();
+      } catch (error) {
+        console.error(error);
+        statusText.textContent =
+          "Không thể mở bộ nhớ. Hãy thử Chrome/Edge hoặc chạy web qua hosting.";
+        showToast("Trình duyệt không cho phép sử dụng bộ nhớ cục bộ.");
+      }
+    })();
+  </script>
+</body>
+</html>
