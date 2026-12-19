@@ -29,7 +29,7 @@
                         TZUY OBFUSCATOR
                     </h1>
                 </div>
-                <span class="hidden sm:inline-block text-[11px] bg-blue-950/80 text-blue-300 border border-blue-800/60 px-2 py-0.5 rounded font-mono font-medium">v5.0 Extreme</span>
+                <span class="hidden sm:inline-block text-[11px] bg-blue-950/80 text-blue-300 border border-blue-800/60 px-2 py-0.5 rounded font-mono font-medium">v5.2 Signature</span>
             </div>
 
             <div class="flex items-center gap-3">
@@ -50,7 +50,6 @@
         <!-- TOOLBAR OPTIONS -->
         <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 shadow-xl">
             <div class="flex flex-wrap items-center gap-4">
-                <!-- Select Language -->
                 <div>
                     <label class="block text-[11px] uppercase tracking-wider font-bold text-gray-400 mb-1">Chọn ngôn ngữ nguồn:</label>
                     <select id="langSelect" class="bg-gray-800 border border-gray-700 text-white text-xs md:text-sm font-semibold rounded-lg px-3.5 py-2 focus:outline-none focus:border-blue-500 cursor-pointer">
@@ -80,7 +79,6 @@
                     </select>
                 </div>
 
-                <!-- Toggles -->
                 <div class="flex items-center gap-4 pt-4 sm:pt-0">
                     <label class="flex items-center gap-2 cursor-pointer select-none">
                         <input type="checkbox" id="antiDebug" checked class="w-4 h-4 rounded bg-gray-800 border-gray-700 text-blue-600 focus:ring-0">
@@ -95,7 +93,7 @@
             </button>
         </div>
 
-        <!-- CODE WORKSPACE (SPLIT 2 COLUMNS) -->
+        <!-- CODE WORKSPACE -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
             <!-- INPUT COLUMN -->
             <div class="flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden focus-within:border-blue-500/70 transition shadow-lg">
@@ -103,7 +101,7 @@
                     <span class="flex items-center gap-1.5"><i class="fa-regular fa-file-code text-blue-400"></i> Code nguồn ban đầu</span>
                     <span id="inStats" class="font-mono">0 ký tự</span>
                 </div>
-                <textarea id="rawInput" placeholder="Dán mã code (HTML, JS, Python, PHP, Lua...) của bạn vào đây (Hỗ trợ 100,000+ ký tự)..." 
+                <textarea id="rawInput" placeholder="Dán mã code của bạn vào đây (Hỗ trợ 100,000+ ký tự)..." 
                     class="w-full flex-1 p-4 bg-transparent mono text-xs md:text-sm text-emerald-400 resize-none focus:outline-none min-h-[420px] leading-relaxed"></textarea>
             </div>
 
@@ -118,7 +116,7 @@
                         </button>
                     </div>
                 </div>
-                <textarea id="resOutput" readonly placeholder="Mã đã được làm rối chống dịch ngược sẽ xuất hiện tại đây..." 
+                <textarea id="resOutput" readonly placeholder="Mã đã được làm rối có chữ ký bản quyền sẽ xuất hiện tại đây..." 
                     class="w-full flex-1 p-4 bg-transparent mono text-xs md:text-sm text-cyan-300 resize-none focus:outline-none min-h-[420px] leading-relaxed"></textarea>
             </div>
         </div>
@@ -126,11 +124,12 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-gray-800 py-3 text-center text-xs text-gray-500">
-        TZUY Security Systems &bull; High Performance Obfuscation Framework
+        TZUY Security Systems &bull; <a href="https://tzuyhub.github.io/obf.tzuy/" class="text-blue-500 hover:underline">https://tzuyhub.github.io/obf.tzuy/</a>
     </footer>
 
     <!-- LOGIC SCRIPT -->
     <script>
+        const SITE_URL = "https://tzuyhub.github.io/obf.tzuy/";
         const WORKER_URL = "https://tzuyxhub.duy889652.workers.dev/";
         const rawInput = document.getElementById('rawInput');
         const resOutput = document.getElementById('resOutput');
@@ -143,12 +142,10 @@
         const pingDot = document.getElementById('pingDot');
         const pingText = document.getElementById('pingText');
 
-        // Theo dõi ký tự nhập vào
         rawInput.addEventListener('input', () => {
             inStats.innerText = `${rawInput.value.length.toLocaleString()} ký tự`;
         });
 
-        // Ping Worker
         async function checkWorkerStatus() {
             pingText.innerText = "Connecting...";
             pingDot.className = "w-2 h-2 rounded-full bg-yellow-400 animate-pulse";
@@ -169,7 +166,37 @@
         }
         checkWorkerStatus();
 
-        // Browser Fallback Engine (Xử lý cục bộ dự phòng cho tất cả ngôn ngữ)
+        // Banner cho Local Fallback
+        function getWatermark(lang) {
+            const isHash = ['python', 'py', 'ruby', 'rb', 'bash', 'sh', 'powershell', 'ps1', 'perl', 'pl'].includes(lang);
+            const isDash = ['lua', 'sql'].includes(lang);
+            const isHtml = ['html', 'htm'].includes(lang);
+
+            if (isHtml) {
+                return {
+                    header: `<!-- \n  =======================================================\n  * Protected by TZUY Web Shield\n  * Obfuscated at: ${SITE_URL}\n  =======================================================\n-->\n`,
+                    footer: `\n<!-- \n  =======================================================\n  * [END OF OBFUSCATED CODE] - Protected by TZUY\n  * Visit: ${SITE_URL}\n  =======================================================\n-->`
+                };
+            }
+            if (isHash) {
+                return {
+                    header: `# =======================================================\n#  Protected by TZUY Security Engine\n#  Obfuscated at: ${SITE_URL}\n# =======================================================\n`,
+                    footer: `\n# =======================================================\n#  [END OF OBFUSCATED CODE] - Protected by TZUY\n#  Website: ${SITE_URL}\n# =======================================================`
+                };
+            }
+            if (isDash) {
+                return {
+                    header: `-- =======================================================\n--  Protected by TZUY Security Engine\n--  Obfuscated at: ${SITE_URL}\n-- =======================================================\n`,
+                    footer: `\n-- =======================================================\n--  [END OF OBFUSCATED CODE] - Protected by TZUY\n--  Website: ${SITE_URL}\n-- =======================================================`
+                };
+            }
+            return {
+                header: `/* =======================================================\n *  Protected by TZUY Obfuscator Core\n *  Obfuscated at: ${SITE_URL}\n * ======================================================= */\n`,
+                footer: `\n/* =======================================================\n *  [END OF OBFUSCATED CODE] - Protected by TZUY\n *  Website: ${SITE_URL}\n * ======================================================= */`
+            };
+        }
+
+        // Browser Fallback Engine
         function clientProcess(code, lang, antiDbg) {
             const key = Math.floor(Math.random() * 200) + 20;
             const bytes = new TextEncoder().encode(code);
@@ -181,23 +208,25 @@
                 binary += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + CHUNK, bytes.length)));
             }
             const b64 = btoa(binary);
+            const wm = getWatermark(lang);
 
+            let core = '';
             if (lang === 'html' || lang === 'htm') {
-                return `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);document.open();document.write(new TextDecoder().decode(_u));document.close();})();<\/script></body></html>`;
+                core = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);document.open();document.write(new TextDecoder().decode(_u));document.close();})();<\/script></body></html>`;
             } else if (lang === 'javascript' || lang === 'js' || lang === 'typescript' || lang === 'ts') {
                 const ad = antiDbg ? `(function(){setInterval(function(){Function("debugger")()},150)})();` : '';
-                return `/* Protected by Tzuy */\n${ad}(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);(new Function(new TextDecoder().decode(_u)))();})();`;
+                core = `${ad}(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);(new Function(new TextDecoder().decode(_u)))();})();`;
             } else if (lang === 'python' || lang === 'py') {
-                return `# Protected by Tzuy\nimport base64,builtins\nd=base64.b64decode("${b64}")\ngetattr(builtins,'exec')(bytes([d[i]^(${key}+(i%23)&0xFF) for i in range(len(d))]).decode('utf-8','ignore'))`;
+                core = `# -*- coding: utf-8 -*-\nimport base64,builtins\nd=base64.b64decode("${b64}")\ngetattr(builtins,'exec')(bytes([d[i]^(${key}+(i%23)&0xFF) for i in range(len(d))]).decode('utf-8','ignore'))`;
             } else if (lang === 'php') {
-                return `<?php $d=base64_decode("${b64}");$k=${key};$o='';for($i=0;$i<strlen($d);$i++){$o.=chr(ord($d[$i])^(($k+($i%23))&0xFF));}eval('?>'.$o);?>`;
-            } else if (lang === 'powershell' || lang === 'ps1') {
-                return `$b="${b64}";$k=${key};$d=[System.Convert]::FromBase64String($b);for($i=0;$i -lt $d.Length;$i++){$d[$i]=$d[$i] -bxor (($k+($i%23)) -band 0xFF)};iex([System.Text.Encoding]::UTF8.GetString($d))`;
+                core = `<?php $d=base64_decode("${b64}");$k=${key};$o='';for($i=0;$i<strlen($d);$i++){$o.=chr(ord($d[$i])^(($k+($i%23))&0xFF));}eval('?>'.$o);?>`;
+            } else {
+                core = `/* Key: ${key} */\n${b64}`;
             }
-            return `/* Tzuy Universal Matrix */\n${b64}`;
+
+            return `${wm.header}\n${core}\n${wm.footer}`;
         }
 
-        // Thực hiện Obfuscate
         async function handleObfuscate() {
             const code = rawInput.value;
             if (!code.trim()) {
@@ -225,7 +254,6 @@
                     throw new Error(data.error || 'Server error');
                 }
             } catch (err) {
-                // Tự động dùng fallback client nếu mạng lag hoặc Worker lỗi
                 resOutput.value = clientProcess(code, lang, isAnti);
             } finally {
                 outStats.innerText = `${resOutput.value.length.toLocaleString()} ký tự`;
@@ -234,7 +262,6 @@
             }
         }
 
-        // Copy kết quả
         async function copyToClipboard() {
             if (!resOutput.value) return;
             await navigator.clipboard.writeText(resOutput.value);
