@@ -1,276 +1,127 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TZUY - Multi-Language Obfuscation Master</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700;900&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #0b0f19; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-thumb { background: #1f293d; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
-    </style>
-</head>
-<body class="text-gray-200 min-h-screen flex flex-col justify-between">
+<div class="language-container">
+    <label for="langSelect">
+        Ngôn ngữ lập trình
+    </label>
 
-    <!-- TOP NAVBAR -->
-    <header class="border-b border-gray-800 bg-gray-900/90 backdrop-blur sticky top-0 z-50 px-4 md:px-8 py-3.5">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                    <i class="fa-solid fa-shield-cat text-white text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="text-lg md:text-xl font-black bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-400 bg-clip-text text-transparent">
-                        TZUY OBFUSCATOR
-                    </h1>
-                </div>
-                <span class="hidden sm:inline-block text-[11px] bg-blue-950/80 text-blue-300 border border-blue-800/60 px-2 py-0.5 rounded font-mono font-medium">v5.2 Signature</span>
-            </div>
+    <input
+        id="langSelect"
+        list="languageList"
+        value="lua"
+        placeholder="Nhập hoặc chọn ngôn ngữ..."
+        autocomplete="off"
+        spellcheck="false"
+    >
 
-            <div class="flex items-center gap-3">
-                <span id="pingBadge" class="text-xs px-2.5 py-1 rounded-full border border-gray-700 bg-gray-800/60 font-mono text-gray-400 flex items-center gap-1.5">
-                    <span id="pingDot" class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
-                    <span id="pingText">Checking Worker...</span>
-                </span>
-                <button onclick="checkWorkerStatus()" class="text-xs bg-gray-800 hover:bg-gray-700 border border-gray-700 px-3 py-1.5 rounded-lg text-gray-300 transition">
-                    <i class="fa-solid fa-rotate-right"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+    <datalist id="languageList">
+        <option value="lua">Lua</option>
+        <option value="luau">Luau</option>
+        <option value="luajit">LuaJIT</option>
+        <option value="lua51">Lua 5.1</option>
+        <option value="lua52">Lua 5.2</option>
+        <option value="lua53">Lua 5.3</option>
+        <option value="lua54">Lua 5.4</option>
 
-    <!-- MAIN INTERFACE -->
-    <main class="max-w-7xl mx-auto w-full p-4 md:p-6 flex-1 flex flex-col gap-4">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="jsx">React JSX</option>
+        <option value="tsx">React TSX</option>
+        <option value="vue">Vue</option>
+        <option value="svelte">Svelte</option>
+        <option value="scss">SCSS</option>
+        <option value="less">LESS</option>
+        <option value="xml">XML</option>
+        <option value="svg">SVG</option>
 
-        <!-- TOOLBAR OPTIONS -->
-        <div class="bg-gray-900 border border-gray-800 p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 shadow-xl">
-            <div class="flex flex-wrap items-center gap-4">
-                <div>
-                    <label class="block text-[11px] uppercase tracking-wider font-bold text-gray-400 mb-1">Chọn ngôn ngữ nguồn:</label>
-                    <select id="langSelect" class="bg-gray-800 border border-gray-700 text-white text-xs md:text-sm font-semibold rounded-lg px-3.5 py-2 focus:outline-none focus:border-blue-500 cursor-pointer">
-                        <optgroup label="Web Front-End">
-                            <option value="html" selected>HTML (Chống view-source, F12)</option>
-                            <option value="javascript">JavaScript (.js)</option>
-                            <option value="typescript">TypeScript (.ts)</option>
-                            <option value="css">CSS (Dynamic Injected)</option>
-                        </optgroup>
-                        <optgroup label="Backend & Scripting">
-                            <option value="python">Python (.py)</option>
-                            <option value="php">PHP (.php)</option>
-                            <option value="lua">Lua Script (.lua)</option>
-                            <option value="ruby">Ruby (.rb)</option>
-                            <option value="perl">Perl (.pl)</option>
-                        </optgroup>
-                        <optgroup label="Shell & Command Line">
-                            <option value="powershell">Windows PowerShell (.ps1)</option>
-                            <option value="bash">Linux Bash Shell (.sh)</option>
-                        </optgroup>
-                        <optgroup label="Hệ Thống / Compiled">
-                            <option value="cpp">C / C++ Source</option>
-                            <option value="go">Golang (.go)</option>
-                            <option value="rust">Rust (.rs)</option>
-                            <option value="sql">SQL Query Script</option>
-                        </optgroup>
-                    </select>
-                </div>
+        <option value="python">Python</option>
+        <option value="php">PHP</option>
+        <option value="ruby">Ruby</option>
+        <option value="perl">Perl</option>
+        <option value="java">Java</option>
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="csharp">C#</option>
+        <option value="go">Golang</option>
+        <option value="rust">Rust</option>
+        <option value="swift">Swift</option>
+        <option value="kotlin">Kotlin</option>
+        <option value="dart">Dart</option>
+        <option value="scala">Scala</option>
+        <option value="groovy">Groovy</option>
+        <option value="zig">Zig</option>
+        <option value="nim">Nim</option>
+        <option value="haxe">Haxe</option>
 
-                <div class="flex items-center gap-4 pt-4 sm:pt-0">
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="antiDebug" checked class="w-4 h-4 rounded bg-gray-800 border-gray-700 text-blue-600 focus:ring-0">
-                        <span class="text-xs text-gray-300 font-medium">Bẫy Anti-DevTools / Chống F12</span>
-                    </label>
-                </div>
-            </div>
+        <option value="bash">Bash</option>
+        <option value="sh">Shell</option>
+        <option value="powershell">PowerShell</option>
+        <option value="bat">Windows Batch</option>
+        <option value="zsh">Zsh</option>
+        <option value="fish">Fish</option>
 
-            <!-- ACTION BUTTON -->
-            <button onclick="handleObfuscate()" id="btnAction" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold px-7 py-2.5 rounded-lg shadow-lg shadow-indigo-600/30 flex items-center gap-2 text-sm transition active:scale-95">
-                <i class="fa-solid fa-lock"></i> Obfuscate Ngay
-            </button>
-        </div>
+        <option value="sql">SQL</option>
+        <option value="mysql">MySQL</option>
+        <option value="postgresql">PostgreSQL</option>
+        <option value="sqlite">SQLite</option>
 
-        <!-- CODE WORKSPACE -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1">
-            <!-- INPUT COLUMN -->
-            <div class="flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden focus-within:border-blue-500/70 transition shadow-lg">
-                <div class="bg-gray-800/60 px-4 py-2.5 border-b border-gray-800 flex justify-between items-center text-xs text-gray-400 font-medium">
-                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-file-code text-blue-400"></i> Code nguồn ban đầu</span>
-                    <span id="inStats" class="font-mono">0 ký tự</span>
-                </div>
-                <textarea id="rawInput" placeholder="Dán mã code của bạn vào đây (Hỗ trợ 100,000+ ký tự)..." 
-                    class="w-full flex-1 p-4 bg-transparent mono text-xs md:text-sm text-emerald-400 resize-none focus:outline-none min-h-[420px] leading-relaxed"></textarea>
-            </div>
+        <option value="json">JSON</option>
+        <option value="jsonc">JSONC</option>
+        <option value="yaml">YAML</option>
+        <option value="toml">TOML</option>
+        <option value="ini">INI</option>
+        <option value="graphql">GraphQL</option>
 
-            <!-- OUTPUT COLUMN -->
-            <div class="flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden focus-within:border-blue-500/70 transition shadow-lg">
-                <div class="bg-gray-800/60 px-4 py-2.5 border-b border-gray-800 flex justify-between items-center text-xs text-gray-400 font-medium">
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Kết quả mã hóa (Obfuscated)</span>
-                    <div class="flex items-center gap-3">
-                        <span id="outStats" class="font-mono">0 ký tự</span>
-                        <button onclick="copyToClipboard()" id="btnCopy" class="bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1.5 transition">
-                            <i class="fa-regular fa-copy"></i> Sao chép
-                        </button>
-                    </div>
-                </div>
-                <textarea id="resOutput" readonly placeholder="Mã đã được làm rối có chữ ký bản quyền sẽ xuất hiện tại đây..." 
-                    class="w-full flex-1 p-4 bg-transparent mono text-xs md:text-sm text-cyan-300 resize-none focus:outline-none min-h-[420px] leading-relaxed"></textarea>
-            </div>
-        </div>
-    </main>
+        <option value="gdscript">Godot GDScript</option>
+        <option value="solidity">Solidity</option>
+        <option value="r">R</option>
+        <option value="julia">Julia</option>
+        <option value="matlab">MATLAB</option>
+        <option value="haskell">Haskell</option>
+        <option value="elixir">Elixir</option>
+        <option value="erlang">Erlang</option>
+        <option value="lisp">Lisp</option>
+        <option value="clojure">Clojure</option>
+        <option value="vba">VBA</option>
+        <option value="vbnet">VB.NET</option>
+        <option value="dockerfile">Dockerfile</option>
+    </datalist>
+</div>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-gray-800 py-3 text-center text-xs text-gray-500">
-        TZUY Security Systems &bull; <a href="https://tzuyhub.github.io/obf.tzuy/" class="text-blue-500 hover:underline">https://tzuyhub.github.io/obf.tzuy/</a>
-    </footer>
+<style>
+.language-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+}
 
-    <!-- LOGIC SCRIPT -->
-    <script>
-        const SITE_URL = "https://tzuyhub.github.io/obf.tzuy/";
-        const WORKER_URL = "https://tzuyxhub.duy889652.workers.dev/";
-        const rawInput = document.getElementById('rawInput');
-        const resOutput = document.getElementById('resOutput');
-        const inStats = document.getElementById('inStats');
-        const outStats = document.getElementById('outStats');
-        const langSelect = document.getElementById('langSelect');
-        const antiDebug = document.getElementById('antiDebug');
-        const btnAction = document.getElementById('btnAction');
-        const pingBadge = document.getElementById('pingBadge');
-        const pingDot = document.getElementById('pingDot');
-        const pingText = document.getElementById('pingText');
+.language-container label {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+}
 
-        rawInput.addEventListener('input', () => {
-            inStats.innerText = `${rawInput.value.length.toLocaleString()} ký tự`;
-        });
+#langSelect {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
 
-        async function checkWorkerStatus() {
-            pingText.innerText = "Connecting...";
-            pingDot.className = "w-2 h-2 rounded-full bg-yellow-400 animate-pulse";
-            try {
-                const res = await fetch(WORKER_URL, { method: 'GET' });
-                if (res.ok) {
-                    pingText.innerText = "Worker Online";
-                    pingDot.className = "w-2 h-2 rounded-full bg-emerald-400";
-                    pingBadge.className = "text-xs px-2.5 py-1 rounded-full border border-emerald-800/80 bg-emerald-950/40 font-mono text-emerald-400 flex items-center gap-1.5";
-                } else {
-                    throw new Error();
-                }
-            } catch (e) {
-                pingText.innerText = "Browser Core";
-                pingDot.className = "w-2 h-2 rounded-full bg-blue-400";
-                pingBadge.className = "text-xs px-2.5 py-1 rounded-full border border-blue-800/80 bg-blue-950/40 font-mono text-blue-300 flex items-center gap-1.5";
-            }
-        }
-        checkWorkerStatus();
+#langSelect:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 18px #6366f133;
+}
 
-        // Banner cho Local Fallback
-        function getWatermark(lang) {
-            const isHash = ['python', 'py', 'ruby', 'rb', 'bash', 'sh', 'powershell', 'ps1', 'perl', 'pl'].includes(lang);
-            const isDash = ['lua', 'sql'].includes(lang);
-            const isHtml = ['html', 'htm'].includes(lang);
-
-            if (isHtml) {
-                return {
-                    header: `<!-- \n  =======================================================\n  * Protected by TZUY Web Shield\n  * Obfuscated at: ${SITE_URL}\n  =======================================================\n-->\n`,
-                    footer: `\n<!-- \n  =======================================================\n  * [END OF OBFUSCATED CODE] - Protected by TZUY\n  * Visit: ${SITE_URL}\n  =======================================================\n-->`
-                };
-            }
-            if (isHash) {
-                return {
-                    header: `# =======================================================\n#  Protected by TZUY Security Engine\n#  Obfuscated at: ${SITE_URL}\n# =======================================================\n`,
-                    footer: `\n# =======================================================\n#  [END OF OBFUSCATED CODE] - Protected by TZUY\n#  Website: ${SITE_URL}\n# =======================================================`
-                };
-            }
-            if (isDash) {
-                return {
-                    header: `-- =======================================================\n--  Protected by TZUY Security Engine\n--  Obfuscated at: ${SITE_URL}\n-- =======================================================\n`,
-                    footer: `\n-- =======================================================\n--  [END OF OBFUSCATED CODE] - Protected by TZUY\n--  Website: ${SITE_URL}\n-- =======================================================`
-                };
-            }
-            return {
-                header: `/* =======================================================\n *  Protected by TZUY Obfuscator Core\n *  Obfuscated at: ${SITE_URL}\n * ======================================================= */\n`,
-                footer: `\n/* =======================================================\n *  [END OF OBFUSCATED CODE] - Protected by TZUY\n *  Website: ${SITE_URL}\n * ======================================================= */`
-            };
-        }
-
-        // Browser Fallback Engine
-        function clientProcess(code, lang, antiDbg) {
-            const key = Math.floor(Math.random() * 200) + 20;
-            const bytes = new TextEncoder().encode(code);
-            for (let i = 0; i < bytes.length; i++) bytes[i] ^= ((key + (i % 23)) & 0xFF);
-
-            let binary = '';
-            const CHUNK = 16384;
-            for (let i = 0; i < bytes.length; i += CHUNK) {
-                binary += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + CHUNK, bytes.length)));
-            }
-            const b64 = btoa(binary);
-            const wm = getWatermark(lang);
-
-            let core = '';
-            if (lang === 'html' || lang === 'htm') {
-                core = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);document.open();document.write(new TextDecoder().decode(_u));document.close();})();<\/script></body></html>`;
-            } else if (lang === 'javascript' || lang === 'js' || lang === 'typescript' || lang === 'ts') {
-                const ad = antiDbg ? `(function(){setInterval(function(){Function("debugger")()},150)})();` : '';
-                core = `${ad}(function(){const _b="${b64}",_k=${key},_d=atob(_b),_u=new Uint8Array(_d.length);for(let i=0;i<_d.length;i++)_u[i]=_d.charCodeAt(i)^((_k+(i%23))&0xFF);(new Function(new TextDecoder().decode(_u)))();})();`;
-            } else if (lang === 'python' || lang === 'py') {
-                core = `# -*- coding: utf-8 -*-\nimport base64,builtins\nd=base64.b64decode("${b64}")\ngetattr(builtins,'exec')(bytes([d[i]^(${key}+(i%23)&0xFF) for i in range(len(d))]).decode('utf-8','ignore'))`;
-            } else if (lang === 'php') {
-                core = `<?php $d=base64_decode("${b64}");$k=${key};$o='';for($i=0;$i<strlen($d);$i++){$o.=chr(ord($d[$i])^(($k+($i%23))&0xFF));}eval('?>'.$o);?>`;
-            } else {
-                core = `/* Key: ${key} */\n${b64}`;
-            }
-
-            return `${wm.header}\n${core}\n${wm.footer}`;
-        }
-
-        async function handleObfuscate() {
-            const code = rawInput.value;
-            if (!code.trim()) {
-                alert('Vui lòng nhập code trước!');
-                return;
-            }
-
-            const lang = langSelect.value;
-            const isAnti = antiDebug.checked;
-
-            btnAction.disabled = true;
-            btnAction.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang mã hóa...`;
-
-            try {
-                const res = await fetch(WORKER_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ code: code, lang: lang, antiDebug: isAnti })
-                });
-
-                const data = await res.json();
-                if (data && data.success) {
-                    resOutput.value = data.result;
-                } else {
-                    throw new Error(data.error || 'Server error');
-                }
-            } catch (err) {
-                resOutput.value = clientProcess(code, lang, isAnti);
-            } finally {
-                outStats.innerText = `${resOutput.value.length.toLocaleString()} ký tự`;
-                btnAction.disabled = false;
-                btnAction.innerHTML = `<i class="fa-solid fa-lock"></i> Obfuscate Ngay`;
-            }
-        }
-
-        async function copyToClipboard() {
-            if (!resOutput.value) return;
-            await navigator.clipboard.writeText(resOutput.value);
-            const btn = document.getElementById('btnCopy');
-            btn.innerHTML = `<i class="fa-solid fa-check text-green-400"></i> Đã chép!`;
-            setTimeout(() => {
-                btn.innerHTML = `<i class="fa-regular fa-copy"></i> Sao chép`;
-            }, 1800);
-        }
-    </script>
-</body>
-</html>
+#langSelect::placeholder {
+    color: #64748b;
+}
+</style>
